@@ -233,7 +233,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .stuw{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}.stu-main{min-width:0;display:flex;flex-direction:column;gap:28px}.stu-main>.back{align-self:flex-start;margin-bottom:-14px}.stu-main .pres,.stu-main .smat{margin-bottom:0}
 .grid .modh:not(:first-child){margin-top:22px}.grid .modh+*{margin-top:0}
 .sidecol{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;min-width:0}
-.stu-main.solo{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:16px}.stu-main.solo>*{margin-top:0}
+.stu-main.solo{width:100%;display:flex;flex-direction:column;gap:16px}.stu-main.solo>*{margin-top:0}
 .sstat{display:flex;align-items:center;gap:14px;background:var(--hdr);color:#fff;padding:12px 16px;border-left:6px solid var(--accent)}.sstat .sx{display:flex;align-items:baseline;gap:5px}.sstat .sx b{font-size:28px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}.sstat .sx span{font-size:13px;font-weight:800;color:var(--accent)}.sstat .sd{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:#DCE6FA;margin-left:auto;text-align:right}.sstat .sd b{color:#fff}
 .side{max-height:calc(100vh - 140px);overflow:auto;background:var(--surface);border:1px solid var(--line)}
 .side-d>summary{display:none}.side-b{display:flex;flex-direction:column;padding:8px}
@@ -268,18 +268,19 @@ details>summary{cursor:pointer;min-height:28px}
  .bar nav .tab,.bar nav .chip-xp{width:100%;text-align:left;min-height:44px}
  .menu .themebtn{align-self:flex-start}.menu .themebtn span{display:inline}
  .grid{gap:8px}
- .grid>.card:not(.test){flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px}
- .grid>.card:not(.test) .row{display:contents}
- .grid>.card:not(.test) h3{flex:1 1 120px;min-width:0;font-size:16px;order:1;overflow-wrap:anywhere}
- .grid>.card:not(.test) .pill.revp{display:none}
- .grid>.card:not(.test) .num{order:0;width:32px;height:32px}
- .grid>.card:not(.test) .muted{order:2;font-size:13px;white-space:nowrap}
- .grid>.card:not(.test) .pill{order:2}
- .grid>.card:not(.test) .prog{order:3;flex-basis:100%;height:6px}
+ .grid>.card:not(.test):not(.stu){flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px}
+ .grid>.card:not(.test):not(.stu) .row{display:contents}
+ .grid>.card:not(.test):not(.stu) h3{flex:1 1 120px;min-width:0;font-size:16px;order:1;overflow-wrap:anywhere}
+ .grid>.card:not(.test):not(.stu) .pill.revp{display:none}
+ .grid>.card:not(.test):not(.stu) .num{order:0;width:32px;height:32px}
+ .grid>.card:not(.test):not(.stu) .muted{order:2;font-size:13px;white-space:nowrap}
+ .grid>.card:not(.test):not(.stu) .pill{order:2}
+ .grid>.card:not(.test):not(.stu) .prog{order:3;flex-basis:100%;height:6px}
  .grid>.card.review{border-top-width:4px}
  .li{gap:8px 10px}
  .li .pill.type{display:none}
  .li .btn{flex:1 1 100%;min-height:44px;justify-content:center}
+ .li .btn[data-jdel]{flex:0 0 44px;width:44px}
 }
 .ico{width:20px;height:20px;flex:none}
 .ico.s{width:14px;height:14px}
@@ -2738,7 +2739,7 @@ function viewTStudent(){
   var a=T.accounts.find(function(x){return x.id===T.sel;});
   if(!a)return '<button class="back" type="button" data-nav2="t-students">← Moji študenti</button><div class="card empty">Учня не знайдено.</div>';
   var s=summary(a),p=s.p;
-  var h='<button class="back" type="button" data-nav2="t-students">← Moji študenti</button><div class="sec-h"><div><span class="eyebrow">Študent'+(a.demo?' · ukážka':'')+'</span><h2 class="h2">'+esc(a.name)+'</h2><span class="muted">Логін: <b>'+esc(a.login)+'</b> · '+p.xp+' XP · '+s.streak+' дн. поспіль · '+esc(ago(s.last))+'</span><span class="muted" style="font-size:13px">'+(a.terms&&a.terms.at?'Умови використання прийнято '+new Date(a.terms.at).toLocaleDateString("uk-UA"):'Умови використання ще не прийнято (учень ще не входив після їх появи)')+'</span></div>'+statusPill(a)+'</div>';
+  var h='<button class="back" type="button" data-nav2="t-students">← Moji študenti</button><div class="sec-h"><div><span class="eyebrow">Študent'+(a.demo?' · ukážka':'')+'</span><h2 class="h2">'+esc(a.name)+'</h2><span class="muted">Логін: <b>'+esc(a.login)+'</b> · '+p.xp+' XP · '+s.streak+' дн. поспіль · '+esc(ago(s.last))+'</span><br><span class="muted" style="font-size:13px">'+(a.terms&&a.terms.at?'Умови використання прийнято '+new Date(a.terms.at).toLocaleDateString("uk-UA"):'Умови використання ще не прийнято (учень ще не входив після їх появи)')+'</span></div>'+statusPill(a)+'</div>';
   if(T.creds)h+=credsBlock();
   if(T.msg)h+='<div class="'+(T.msgErr?"err":"ok-msg")+'">'+esc(T.msg)+'</div>';
   h+='<section class="sec"><h2 class="h3">Що зробити</h2><div class="adv">';
