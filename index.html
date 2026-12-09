@@ -197,6 +197,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .lk button[aria-pressed="true"]{background:var(--hdr);border-color:var(--hdr);color:#fff}
 .strip{display:flex;flex-wrap:wrap;gap:8px 22px;background:var(--surface);border:1px solid var(--line);padding:12px 16px;font-size:14px;color:var(--muted)}
 .strip b{font-size:18px;color:var(--navy)}
+.tatts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.tatt{min-height:32px;padding:4px 10px;border:2px solid var(--line);background:var(--surface);color:var(--navy);font-weight:700;font-size:12.5px;cursor:pointer}.tatt.on{border-color:var(--blue);background:var(--blue);color:#fff}
 .jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}.jgrid .card h3{margin:0}.jrow{display:flex;gap:10px;flex-wrap:wrap}.jrow .field{flex:1 1 120px;min-width:0}.field select{font-size:16px;padding:11px 12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;cursor:pointer}.chk input{width:18px;height:18px;margin-top:1px;flex:none}.jlist{padding:0;margin-top:14px;gap:0}.jdate{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;min-width:92px}
 .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:800;margin-left:4px}
 .leads{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
@@ -2267,6 +2268,9 @@ function lessonCard(l){var rv=l.review?'<span class="pill revp">OPAKOVANIE</span
 var TDEF={tries:1,min:0};
 function tcfgFor(cfg,gate){var c=(cfg||{})[gate]||{};return {tries:c.tries!=null?+c.tries:TDEF.tries,min:+c.min||0};}
 function myTcfg(gate){if(!S.session||S.session.role!=="student")return {tries:0,min:0};return tcfgFor(S.tcfg,gate);}
+function attPct(x){return x&&x.n?Math.round(x.s/x.n*100):0;}
+function bestIdx(a){var bi=-1,bp=-1;a.forEach(function(x,i){var pc=x.n?x.s/x.n:0;if(pc>=bp){bp=pc;bi=i;}});return bi;}
+function keepAtt(a){var bi=bestIdx(a),last=a.slice(-5);return bi>=0&&bi<a.length-5?[a[bi]].concat(last):last;}
 function testRec(id){S.data.tests=S.data.tests||{};return S.data.tests[id]||(S.data.tests[id]={att:[]});}
 function usedTries(id,res){var r=(res||S.data.results)[id];return r?r.tries||0:0;}
 function openActive(rec){if(!rec||!rec.open)return 0;var att=rec.att||[],last=att.length?att[att.length-1].at:0;return rec.open>last?rec.open:0;}
@@ -2521,7 +2525,7 @@ function next(){var P=S.play;if(P.i+1>=P.items.length){finish();return;}P.i++;pr
 function finishTest(P0,silent){var P=P0||S.play,n=P.items.length,c=P.correct,pct=n?Math.round(c/n*100):0;
   var r=S.data.results[P.set.id]?Object.assign({},S.data.results[P.set.id]):{best:0,tries:0};r.best=Math.max(r.best||0,pct);r.last=pct;r.tries=(r.tries||0)+1;r.at=Date.now();S.data.results[P.set.id]=r;S.data.xp+=50;
   var t=today();if(S.data.days.indexOf(t)<0)S.data.days=S.data.days.concat([t]).slice(-90);
-  S.data.tests=S.data.tests||{};var T0=S.data.tests[P.set.id]||{att:[]};var now=Date.now();T0.att=(T0.att||[]).concat([{at:now,s:c,n:n,a:P.log,d:P.open?Math.round((Math.min(now,P.deadline||now)-P.open)/1000):0,auto:!!P.auto,cut:!!P.cut&&!P.auto}]).slice(-3);S.data.tests[P.set.id]=T0;
+  S.data.tests=S.data.tests||{};var T0=S.data.tests[P.set.id]||{att:[]};var now=Date.now();T0.att=keepAtt((T0.att||[]).concat([{at:now,s:c,n:n,a:P.log,d:P.open?Math.round((Math.min(now,P.deadline||now)-P.open)/1000):0,auto:!!P.auto,cut:!!P.cut&&!P.auto}]));S.data.tests[P.set.id]=T0;
   P.done=true;lsSet(tKey(P.set.id),null);save();if(silent)return;P.result={test:true,auto:P.auto};go("result");}
 function finish(){
   var P=S.play,n,c;
@@ -2707,7 +2711,7 @@ function viewTNew(){
 function testSections(t,A){var map={},order=[];t.items.forEach(function(it,i){var h=(it.h||"").split(" — ")[0].trim(),m=/^(\d+)/.exec(h),k=m?m[1]:h;
     if(!map[k]){map[k]={k:k,label:h.replace(/:\s*[\u0400-\u04FF].*$/,""),s:0,n:0};order.push(k);}var g=A.a[i];map[k].n++;map[k].s+=g?(+g[1]||0):0;});
   return order.map(function(k){var x=map[k];x.pct=x.n?Math.round(x.s/x.n*100):0;return x;});}
-function weakSections(t,p){var rec=p.tests&&p.tests[t.id],att=rec&&rec.att;if(!att||!att.length)return [];return testSections(t,att[att.length-1]).filter(function(x){return x.pct<60;});}
+function weakSections(t,p){var rec=p.tests&&p.tests[t.id],att=rec&&rec.att;if(!att||!att.length)return [];return testSections(t,att[bestIdx(att)]).filter(function(x){return x.pct<60;});}
 function fmtDur(sec){if(!sec)return "";var m=Math.round(sec/60);return m<1?"менше хвилини":m+" хв";}
 function tModeCtl(a,t,p){var c=tcfgFor(a.tcfg,t.gate),used=usedTries(t.id,p.results);
   var tr=[[1,"1"],[2,"2"],[3,"3"],[0,"без обмежень"]];if(c.tries>3)tr.splice(3,0,[c.tries,String(c.tries)]);
@@ -2717,16 +2721,18 @@ function tModeCtl(a,t,p){var c=tcfgFor(a.tcfg,t.gate),used=usedTries(t.id,p.resu
     '<span class="muted">використано спроб: <b>'+used+'</b>'+(c.tries?' з '+c.tries:'')+'</span>'+(c.tries&&used>=c.tries?'<button class="btn ghost sm" type="button" data-tmore="'+t.gate+'">+1 спроба</button>':'')+'</div>';}
 function setTcfg(a,gate,k,v){var prev=JSON.parse(JSON.stringify(a.tcfg||{})),next=JSON.parse(JSON.stringify(a.tcfg||{})),c=tcfgFor(next,gate);c[k]=v;next[gate]=c;a.tcfg=next;T.msg="";render();
   API.setTestCfg(a,next).then(function(){T.msgErr=false;T.msg="Режим тесту збережено.";render();}).catch(function(e){a.tcfg=prev;tfail(e,"Не вдалося зберегти режим тесту.");});}
-function testReview(t,p){var rec=p.tests&&p.tests[t.id],att=rec&&rec.att;if(!att||!att.length)return "";var A=att[att.length-1],pct=A.n?Math.round(A.s/A.n*100):0,wrong=0;
+function testReview(t,p){var rec=p.tests&&p.tests[t.id],att=rec&&rec.att;if(!att||!att.length)return "";
+  var key=T.sel+"|"+t.id,bi=bestIdx(att),li=att.length-1;T.tatt=T.tatt||{};var si=T.tatt[key];if(si==null||!att[si])si=bi;
+  var A=att[si],pct=attPct(A),wrong=0,kind=si===bi?(si===li?"найкраща й остання спроба":"найкраща спроба"):si===li?"остання спроба":"спроба від "+fmtDate(A.at);
   var rows=t.items.map(function(it,i){var g=A.a[i]||["—",0],pts=+g[1]||0;if(pts<1)wrong++;var q=it.q?it.q.replace("___","…"):(it.ua||"");var ok=Array.isArray(it.a)?it.a[0]:it.a;
     return '<tr class="'+(pts>=1?'':pts>0?'h':'x')+'"><td class="n">'+(i+1)+'</td><td><span class="muted" style="font-size:12px">'+esc((it.h||"").split(" — ")[0])+'</span><br>'+esc(q)+'</td><td>'+esc(g[0]||"—")+'</td><td><b>'+esc(ok)+'</b></td><td class="n">'+fnum(pts)+'</td></tr>';}).join("");
-  var hist=att.length>1?' · попередні спроби: '+att.slice(0,-1).map(function(x){return (x.n?Math.round(x.s/x.n*100):0)+" %";}).join(", "):'';
-  var secs=testSections(t,A),prevS=att.length>1?testSections(t,att[att.length-2]):null,weak=secs.filter(function(x){return x.pct<60;}),best=secs.filter(function(x){return x.pct>=90;});
-  var sh='<div class="li tsecs"><div><b>Результат по розділах</b> <span class="muted" style="font-size:13px">остання спроба · '+fmtDate(A.at)+(A.d?' · тривалість '+fmtDur(A.d):'')+(A.auto?' · надіслано автоматично, час вийшов':'')+(A.cut?' · учень вийшов з тесту до відправлення':'')+'</span></div><div class="secg">';
+  var chips=att.length>1?'<div class="tatts" role="group" aria-label="Спроби тесту"><span class="muted" style="font-size:13px">Спроби:</span>'+att.map(function(x,i){return '<button type="button" class="tatt'+(i===si?' on':'')+'" data-tatt="'+esc(key)+'|'+i+'" aria-pressed="'+(i===si)+'">'+attPct(x)+' % · '+esc(fmtDate(x.at))+(i===bi?' · ★ найкраща':'')+(i===li&&i!==bi?' · остання':'')+'</button>';}).join("")+'</div>':'';
+  var secs=testSections(t,A),prevS=si>0?testSections(t,att[si-1]):null,weak=secs.filter(function(x){return x.pct<60;}),best=secs.filter(function(x){return x.pct>=90;});
+  var sh='<div class="li tsecs">'+chips+'<div><b>Результат по розділах</b> <span class="muted" style="font-size:13px">'+kind+' · '+fmtDate(A.at)+(A.d?' · тривалість '+fmtDur(A.d):'')+(A.auto?' · надіслано автоматично, час вийшов':'')+(A.cut?' · учень вийшов з тесту до відправлення':'')+'</span></div><div class="secg">';
   secs.forEach(function(x,i){var col=x.pct<60?"var(--bad)":x.pct<80?"var(--warn)":"var(--good)",pv=prevS&&prevS[i]&&prevS[i].k===x.k?prevS[i].pct:null;
-    sh+='<span class="sl">'+esc(x.label)+'</span><span class="prog" role="img" aria-label="'+x.pct+' %"><i style="width:'+Math.max(x.pct,2)+'%;background:'+col+'"></i></span><span class="sv"><b>'+fnum(x.s)+' / '+x.n+'</b>'+(pv!==null?' <small>(було '+pv+' %)</small>':'')+'</span>';});
+    sh+='<span class="sl">'+esc(x.label)+'</span><span class="prog" role="img" aria-label="'+x.pct+' %"><i style="width:'+Math.max(x.pct,2)+'%;background:'+col+'"></i></span><span class="sv"><b>'+fnum(x.s)+' / '+x.n+'</b>'+(pv!==null?' <small>(попередня спроба '+pv+' %)</small>':'')+'</span>';});
   sh+='</div>'+(weak.length?'<p style="font-size:14px;margin:0"><b style="color:var(--bad)">Повторити на уроці:</b> '+(weak.length===secs.length?'усі розділи нижче 60 % — варто повторити модуль перед новою спробою.':esc(weak.map(function(x){return x.label;}).join("; "))+'.')+'</p>':'<p style="font-size:14px;margin:0;color:var(--good)"><b>Усі розділи — 60 % і вище.</b></p>')+(best.length&&weak.length?'<p class="muted" style="font-size:13px;margin:0">Добре засвоєно: '+esc(best.map(function(x){return x.label;}).join("; "))+'.</p>':'')+'</div>';
-  return sh+'<details class="li tdet"><summary><b>Розбір тесту</b> — '+fnum(A.s)+' з '+A.n+' балів ('+pct+' %) · помилок: '+wrong+' · '+fmtDate(A.at)+hist+'</summary><div class="tbl" style="margin-top:10px"><table class="trev"><thead><tr><th>№</th><th>Завдання</th><th>Відповідь учня</th><th>Правильно</th><th>Бали</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="muted" style="font-size:12px;margin-top:8px">Учень не бачить ні оцінки, ні правильних відповідей — лише повідомлення, що тест надіслано.</p></details>';}
+  return sh+'<details class="li tdet"><summary><b>Розбір тесту</b> — '+kind+': '+fnum(A.s)+' з '+A.n+' балів ('+pct+' %) · помилок: '+wrong+' · '+fmtDate(A.at)+'</summary><div class="tbl" style="margin-top:10px"><table class="trev"><thead><tr><th>№</th><th>Завдання</th><th>Відповідь учня</th><th>Правильно</th><th>Бали</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="muted" style="font-size:12px;margin-top:8px">Учень не бачить ні оцінки, ні правильних відповідей — лише повідомлення, що тест надіслано. Зберігаються останні 5 спроб і найкраща.</p></details>';}
 function viewTStudent(){
   var g=tGuard();if(g)return g;
   var a=T.accounts.find(function(x){return x.id===T.sel;});
@@ -2976,6 +2982,7 @@ app.addEventListener("click",function(e){
   if(b.hasAttribute("data-mtog")&&a)return toggleMat(a,b.getAttribute("data-mtog"));
   if(b.hasAttribute("data-jdel")&&a)return delJournal(a,b.getAttribute("data-jdel"));
   if(b.hasAttribute("data-jall")){T.jall=!T.jall;return render();}
+  if(b.hasAttribute("data-tatt")){var tk=b.getAttribute("data-tatt"),cut=tk.lastIndexOf("|");T.tatt=T.tatt||{};T.tatt[tk.slice(0,cut)]=+tk.slice(cut+1);return render();}
   if(b.hasAttribute("data-toggle")&&a)return toggleLesson(a,keyOf(b.getAttribute("data-toggle")));
   if(b.hasAttribute("data-reset")&&a)return resetPass(a);
   if(b.hasAttribute("data-askdel")){T.confirm="del";return render();}
