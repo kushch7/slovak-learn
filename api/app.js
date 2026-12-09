@@ -106,7 +106,7 @@ function verifyFileToken(t) {
   try { const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")); return p.f === 1 && p.exp > Date.now() ? p : null; } catch { return null; }
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const publicAcc = (a) => ({ id: a.id, name: a.name, login: a.login, createdAt: a.createdAt, note: a.note || "", unlocked: a.unlocked || [1], tcfg: a.tcfg || {}, hide: a.hide || [], mopen: a.mopen || [], demo: !!a.demo, terms: a.terms || null });
+const publicAcc = (a) => ({ id: a.id, name: a.name, login: a.login, createdAt: a.createdAt, note: a.note || "", unlocked: a.unlocked || [1], tcfg: a.tcfg || {}, hide: a.hide || [], mopen: a.mopen || [], demo: !!a.demo, terms: a.terms || null, log: a.log || [], pay: a.pay || [] });
 const cleanLessons = (arr) => {
   const list = Array.isArray(arr) ? arr : [];
   const lessons = [...new Set(list.map(Number).filter((n) => LESSONS.includes(n)))].sort((a, b) => a - b);
@@ -122,6 +122,12 @@ const cleanTcfg = (o) => {
   }
   return out;
 };
+/* журнал занять і оплат (бачить лише лектор) */
+const JID = /^[a-z0-9]{4,16}$/, JDATE = /^\d{4}-\d{2}-\d{2}$/;
+const cleanLog = (arr) => (Array.isArray(arr) ? arr : []).slice(-600).filter((x) => x && JID.test(String(x.id)) && JDATE.test(String(x.d)))
+  .map((x) => ({ id: String(x.id), d: String(x.d), n: Math.max(0, Math.min(200, parseInt(x.n, 10) || 0)), note: String(x.note || "").slice(0, 300) }));
+const cleanPay = (arr) => (Array.isArray(arr) ? arr : []).slice(-300).filter((x) => x && JID.test(String(x.id)) && JDATE.test(String(x.d)))
+  .map((x) => ({ id: String(x.id), d: String(x.d), cnt: Math.max(1, Math.min(100, parseInt(x.cnt, 10) || 1)), sum: Math.max(0, Math.min(100000, Math.round((+x.sum || 0) * 100) / 100)), note: String(x.note || "").slice(0, 200) }));
 const validLogin = (l) => /^[a-z0-9._-]{3,30}$/.test(l);
 function cleanProgress(p) {
   p = p && typeof p === "object" ? p : {};
@@ -326,6 +332,12 @@ export default async function handler(req, res) {
       acc.tcfg = cleanTcfg(body.tcfg);
       await writeOne(accPath(acc.id), acc);
       return send(res, 200, { ok: true, tcfg: acc.tcfg });
+    }
+    if (action === "saveJournal") {
+      if (!acc) return send(res, 404, { error: "notfound" });
+      acc.log = cleanLog(body.log); acc.pay = cleanPay(body.pay);
+      await writeOne(accPath(acc.id), acc);
+      return send(res, 200, { ok: true, log: acc.log, pay: acc.pay });
     }
     if (action === "saveNote") {
       if (!acc) return send(res, 404, { error: "notfound" });
