@@ -327,20 +327,19 @@ details>summary{cursor:pointer;min-height:28px}
 .modh .pill{font-size:11px}
 .lrow.hidm{opacity:.55}
 
-/* ===== Kurz Prijímačky · štýl «Testový hárok» ===== */
-.blk{font-style:normal;flex:none;width:28px;height:28px;display:inline-grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:15px;line-height:1}
-.modh.pj{background-color:var(--hdr);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:14px 14px}
-button.modh.modc.pj{background-image:none;border-left:5px solid var(--accent)}
-.card.pj{border-top:4px solid var(--accent)}
-.card.pj .num{border-radius:50%;background:var(--surface);color:var(--blue);border:2.5px solid var(--blue)}
-.card.pj.locked{border-top-style:dashed}.card.pj.locked .num{border-color:var(--line);color:var(--muted)}
-.side-m.pj .side-mh .blk{width:22px;height:22px;font-size:12px}
-.side-m.pj .side-l .sn{border-radius:50%;background:var(--surface);color:var(--blue);border:2px solid var(--blue)}
-.side-m.pj .side-l.on .sn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.lvt.pj{border-style:dashed;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:12px 12px;background-color:var(--surface)}
-.lvt.pj b::after{content:" Ⓐ Ⓑ Ⓒ Ⓓ";font-size:13px;letter-spacing:2px;color:var(--blue);font-weight:700}
-.lvt.pj.on{border-style:solid;background-color:var(--hdr);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px)}
-.lvt.pj.on b::after{color:var(--accent)}
+/* ===== Kurz Prijímačky · štýl «Zlatá»: žltá je hlavná farba kurzu ===== */
+.blk{font-style:normal;flex:none;width:28px;height:28px;display:inline-grid;place-items:center;background:var(--hdr);color:var(--accent);font-weight:800;font-size:15px;line-height:1}
+.modh.pj{background:var(--accent);color:var(--accent-ink);border-left:8px solid var(--hdr)}.modh.pj b{color:var(--accent-ink)}
+.modh.pj .mhide,.modh.pj .modbtn{border-color:rgba(15,50,113,.45);color:var(--accent-ink)}
+button.modh.modc.pj{background:var(--surface);color:var(--navy);border-left:8px solid var(--accent)}button.modh.modc.pj b{color:var(--navy)}
+.card.pj{border-left:6px solid var(--accent)}
+.card.pj .num{background:var(--accent);color:var(--accent-ink)}
+.card.pj.locked{border-left-style:dashed}.card.pj.locked .num{background:var(--soft);color:var(--muted)}
+.side-m.pj .side-mh{border-left:5px solid var(--accent)}.side-m.pj .side-mh .blk{width:22px;height:22px;font-size:12px}
+.side-m.pj .side-l .sn{background:var(--accent);color:var(--accent-ink)}
+.side-m.pj .side-l.on .sn{background:var(--hdr);color:var(--accent)}
+.lvt.pj{border-color:var(--accent);border-left-width:8px}
+.lvt.pj.on{background:var(--accent);border-color:var(--accent)}.lvt.pj.on b,.lvt.pj.on span{color:var(--accent-ink)}
 .sec-h.pj .eyebrow{display:inline-flex;align-items:center;gap:8px}.sec-h.pj .blk{width:22px;height:22px;font-size:12px}
 .crs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .crs .mtog{font-size:14px;padding:8px 12px}
