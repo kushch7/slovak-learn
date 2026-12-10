@@ -161,6 +161,10 @@ function cleanProgress(p) {
     if (!/^[a-z0-9-]{2,30}$/.test(k) || !r) continue;
     out.results[k] = { best: Math.min(100, Math.max(0, +r.best || 0)), last: Math.min(100, Math.max(0, +r.last || 0)), tries: Math.max(0, +r.tries || 0), at: +r.at || Date.now() };
   }
+  /* аватар: куплені речі (slot:id) і що вдягнено */
+  const av = p.av && typeof p.av === "object" ? p.av : {};
+  out.av = { own: [...new Set((Array.isArray(av.own) ? av.own : []).map(String).filter((x) => /^[a-z]{2,5}:[a-z0-9]{1,12}$/.test(x)))].slice(0, 200), wear: {}, at: Math.max(0, Math.min(Date.now() + 86400000, +av.at || 0)) };
+  for (const k of ["skin", "hair", "hcol", "top", "hat", "acc", "bg"]) { const v = av.wear && av.wear[k]; if (typeof v === "string" && /^[a-z0-9]{1,12}$/.test(v)) out.av.wear[k] = v; }
   for (const [k, t] of Object.entries((p.stats && p.stats.types) || {}).slice(0, 20)) {
     if (/^[a-z]{2,10}$/.test(k) && t) out.stats.types[k] = { c: Math.max(0, +t.c || 0), n: Math.max(0, +t.n || 0) };
   }

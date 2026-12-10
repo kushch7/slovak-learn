@@ -234,6 +234,35 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .grid .modh:not(:first-child){margin-top:22px}.grid .modh+*{margin-top:0}
 .sidecol{display:flex;flex-direction:column;gap:12px;position:sticky;top:12px;min-width:0}
 .stu-main.solo{width:100%;display:flex;flex-direction:column;gap:16px}.stu-main.solo>*{margin-top:0}
+
+/* ===== Avatar a úrovne ===== */
+.avsvg{display:block;flex:none;border-radius:12px}
+.savbtn{background:none;border:2px solid var(--accent);padding:0;cursor:pointer;line-height:0;border-radius:14px;flex:none}
+.savbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sstat .slv{display:flex;flex-direction:column;gap:4px;min-width:150px}
+.sstat .slv .sx b{font-size:20px}.sstat .slv .sx span{font-weight:700;color:#DCE6FA}
+.lvbar{height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;width:100%;max-width:220px}.lvbar i{display:block;height:100%;background:var(--accent)}
+.scoin{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#DCE6FA}.coin{flex:none}
+.avwrap{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+.avprev{display:flex;flex-direction:column;align-items:center;gap:14px;position:sticky;top:12px}
+.avprev .avsvg{border-radius:20px;width:220px;height:220px}
+.avst{display:flex;flex-direction:column;gap:6px;width:100%}.avst .sx{display:flex;align-items:baseline;gap:8px}.avst .sx b{font-size:22px}.avst .sx span{color:var(--muted);font-weight:700}
+.avst .lvbar{background:var(--soft);max-width:none}.avcoins{display:inline-flex;align-items:center;gap:6px;font-size:15px;margin-top:4px}
+.avtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.avtab{font:inherit;font-weight:800;font-size:13px;padding:7px 12px;border:1.5px solid var(--line);background:var(--surface);color:var(--navy);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.avtab span{font-weight:500;font-size:11px;color:var(--muted)}.avtab.on{background:var(--hdr);border-color:var(--hdr);color:#fff}.avtab.on span{color:#DCE6FA}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.avit{font:inherit;color:inherit;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:10px;background:var(--surface);border:1.5px solid var(--line);cursor:pointer}
+.avit .avsvg{width:100%;height:auto;margin-bottom:6px}.avit b{font-size:13.5px}.avit .muted{font-size:12px}
+.avit:hover{border-color:var(--blue)}.avit.on{border:2.5px solid var(--good)}.avit.lk{opacity:.6}.avit.lk .avsvg{filter:grayscale(.75)}
+.avs{margin-top:4px;font-size:12.5px;font-weight:800;color:var(--blue);display:inline-flex;align-items:center;gap:4px}
+.avs.on{color:var(--good)}.avs.lk{color:var(--muted)}.avs.poor{color:var(--muted)}.avs .ico{width:14px;height:14px}
+.avit.ask{border:2.5px solid var(--accent);cursor:default}.avyn{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.avyn .btn{padding:6px 12px;min-height:34px;font-size:13px}
+.pill.sk{background:var(--accent);color:var(--accent-ink);font-size:10px;padding:1px 5px;vertical-align:middle}
+.lvup{display:flex;align-items:center;gap:14px;background:var(--hdr);color:#fff;padding:12px 16px;border-left:6px solid var(--accent);margin-bottom:14px;flex-wrap:wrap}
+.lvup div{display:flex;flex-direction:column;flex:1 1 200px}.lvup b{color:var(--accent);font-size:18px}.lvup span{font-size:14px}
+.stuh{display:flex;align-items:center;gap:10px}.stuh .avsvg{border-radius:10px}.stuh>span{min-width:0}
+@media (max-width:720px){.avwrap{grid-template-columns:1fr}.avprev{position:static}.sstat .slv{min-width:0}}
 .sstat{display:flex;align-items:center;gap:14px;background:var(--hdr);color:#fff;padding:12px 16px;border-left:6px solid var(--accent)}.sstat .sx{display:flex;align-items:baseline;gap:5px}.sstat .sx b{font-size:28px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}.sstat .sx span{font-size:13px;font-weight:800;color:var(--accent)}.sstat .sd{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:#DCE6FA;margin-left:auto;text-align:right}.sstat .sd b{color:#fff}
 .side{max-height:calc(100vh - 140px);overflow:auto;background:var(--surface);border:1px solid var(--line)}
 .side-d>summary{display:none}.side-b{display:flex;flex-direction:column;padding:8px}
@@ -2132,9 +2161,103 @@ function selectCreds(){var el=document.getElementById("credtext");if(el){var r=d
 var ICON_PLAY='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 var ICON_LOCK='<svg class="ico s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
+/* ================= avatar (гейміфікація) =================
+   Аватар — людина в SVG 200×200, зібрана з шарів. Речі відкриваються з рівнем (рівні рахуються з XP)
+   і купуються за монети: 1 монета за кожні 5 XP. XP при покупці не зменшується. */
+var AV_SKIN={s1:"#FFE3CC",s2:"#F5C7A0",s3:"#DFA176",s4:"#B5774D",s5:"#7A4A2C"};
+var AV_HCOL={black:"#2B2A33",brown:"#6B4226",blond:"#E2B35A",red:"#B4512B",gray:"#A7ACB8",blue:"#3D63D9",pink:"#E46AA8"};
+var AV_SLOTS=[["top","Oblečenie","одяг"],["hair","Účes","зачіска"],["hcol","Farba vlasov","колір волосся"],["hat","Pokrývka hlavy","головний убір"],["acc","Doplnky","аксесуари"],["bg","Pozadie","фон"],["skin","Pleť","колір шкіри"]];
+var AV_DEF={skin:"s2",hair:"short",hcol:"brown",top:"tee",hat:"none",acc:"none",bg:"navy"};
+/* id, slot, sk, ua, рівень, ціна в монетах, словацька річ */
+var AV_ITEMS=[
+ ["s1","skin","Svetlá","світла",1,0],["s2","skin","Béžová","бежева",1,0],["s3","skin","Opálená","засмагла",1,0],["s4","skin","Hnedá","коричнева",1,0],["s5","skin","Tmavá","темна",1,0],
+ ["short","hair","Krátke","коротке",1,0],["long","hair","Dlhé","довге",1,0],["ponytail","hair","Chvost","хвіст",2,30],["curly","hair","Kučery","кучері",2,30],["bun","hair","Drdol","гулька",3,40],["buzz","hair","Ježko","їжачок",4,30],
+ ["black","hcol","Čierna","чорний",1,0],["brown","hcol","Hnedá","каштановий",1,0],["blond","hcol","Blond","білявий",1,0],["red","hcol","Ryšavá","рудий",1,0],["gray","hcol","Sivá","сивий",3,20],["blue","hcol","Modrá","синій",5,40],["pink","hcol","Ružová","рожевий",5,40],
+ ["tee","top","Tričko","футболка",1,0],["hoodie","top","Mikina","худі",2,40],["shirt","top","Košeľa","сорочка",3,50],["sweater","top","Sveter","светр",4,60],["vysivka","top","Vyšívaná košeľa","вишита сорочка",5,100,1],["lajblik","top","Lajblík","народний жилет",7,140,1],["dres","top","Dres","спортивна форма",8,100,1],
+ ["none","hat","Nič","без нічого",1,0],["cap","hat","Šiltovka","кепка",3,40],["beanie","hat","Čiapka","шапка",4,50],["klobuk","hat","Klobúk s pierkom","капелюх з пером",6,120,1],["phones","hat","Slúchadlá","навушники",9,80],["promo","hat","Promočná čiapka","випускна шапочка",10,200],
+ ["none","acc","Nič","без нічого",1,0],["glasses","acc","Okuliare","окуляри",2,30],["scarf","acc","Šál","шарф",4,50],["sun","acc","Slnečné okuliare","сонячні окуляри",5,60],["pin","acc","Odznak SK","значок SK",6,40,1],["fujara","acc","Fujara","фуяра",8,150,1],["medal","acc","Medaila","медаль",9,150],
+ ["navy","bg","Tmavomodré","темно-синій",1,0],["sky","bg","Nebeské","небесний",1,0],["mint","bg","Mätové","м'ятний",1,0],["peach","bg","Broskyňové","персиковий",2,20],["lav","bg","Levanduľové","лавандовий",2,20],
+ ["tatry","bg","Tatry","Татри",4,80,1],["hrad","bg","Bratislavský hrad","Братиславський град",6,100,1],["devin","bg","Devín","Девін",7,100,1],["cicmany","bg","Čičmany","Чичмани",8,120,1],["sl","bg","Slovak Learn","Slovak Learn",3,60]
+].map(function(a){return {id:a[0],slot:a[1],sk:a[2],ua:a[3],lvl:a[4],price:a[5],sl:!!a[6],key:a[1]+":"+a[0]};});
+function avItem(slot,id){return AV_ITEMS.find(function(x){return x.slot===slot&&x.id===id;});}
+function avLevel(xp){var l=1;while(xp>=50*l*(l+1)&&l<99)l++;return l;}
+function avLvlRange(l){return {from:50*l*(l-1),to:50*l*(l+1)};}
+function normAv(a){a=a&&typeof a==="object"?a:{};var w={};Object.keys(AV_DEF).forEach(function(k){var v=a.wear&&a.wear[k];w[k]=typeof v==="string"?v:AV_DEF[k];});
+  return {own:Array.isArray(a.own)?a.own.filter(function(x){return typeof x==="string";}).slice(0,200):[],wear:w,at:+a.at||0};}
+function avOwned(av,it){return it.price===0||av.own.indexOf(it.key)>=0;}
+function avCoins(xp,av){var spent=0;av.own.forEach(function(k){var p=k.split(":"),it=avItem(p[0],p[1]);if(it)spent+=it.price;});return Math.max(0,Math.floor((xp||0)/5)-spent);}
+/* речі, які учень зараз «носить»: лише ті, що він має */
+function avWear(av){var w={};Object.keys(AV_DEF).forEach(function(k){var it=avItem(k,av.wear[k]);w[k]=it&&avOwned(av,it)?it.id:AV_DEF[k];});return w;}
+
+function avatarSVG(wear,size,label){
+  var w=Object.assign({},AV_DEF,wear||{}),sk=AV_SKIN[w.skin]||AV_SKIN.s2,hc=AV_HCOL[w.hcol]||AV_HCOL.brown,u="av"+Math.random().toString(36).slice(2,8);
+  var dk=function(c,f){var n=parseInt(c.slice(1),16),r=(n>>16)*f,g=((n>>8)&255)*f,b=(n&255)*f;return "rgb("+Math.round(r)+","+Math.round(g)+","+Math.round(b)+")";};
+  var o='<svg class="avsvg" viewBox="0 0 200 200" width="'+size+'" height="'+size+'" role="img" aria-label="'+esc(label||"Avatar")+'"><defs><clipPath id="'+u+'c"><rect width="200" height="200" rx="22"/></clipPath>'+
+    '<clipPath id="'+u+'b"><path d="M26 200C28 160 58 140 100 140C142 140 172 160 174 200Z"/></clipPath></defs><g clip-path="url(#'+u+'c)">';
+  /* фон */
+  var plain={navy:"#0F3271",sky:"#9FC3F5",mint:"#A9E4CC",peach:"#FFD2B3",lav:"#CDB6F2"};
+  if(plain[w.bg])o+='<rect width="200" height="200" fill="'+plain[w.bg]+'"/>';
+  else if(w.bg==="tatry")o+='<rect width="200" height="200" fill="#CFE3FB"/><circle cx="160" cy="38" r="14" fill="#FFE9A8"/><path d="M0 132L28 96L46 112L74 64L92 92L112 50L130 84L150 70L176 100L200 86V200H0Z" fill="#7487AE"/><path d="M74 64L64 80L72 77L78 84L84 76ZM112 50L104 66L112 62L118 70L122 64ZM150 70L144 80L152 78L156 82Z" fill="#fff"/><path d="M0 160C40 140 80 150 110 142C140 134 170 146 200 138V200H0Z" fill="#3E8A5C"/>';
+  else if(w.bg==="hrad")o+='<rect width="200" height="200" fill="#FFE3CF"/><path d="M0 138C40 118 160 118 200 138V200H0Z" fill="#6E9A5B"/><g fill="#FAF7F0" stroke="#D8CFC2" stroke-width="1"><rect x="62" y="80" width="76" height="44"/><rect x="56" y="64" width="16" height="60"/><rect x="128" y="64" width="16" height="60"/></g><g fill="#C2593B"><path d="M54 64L64 50L74 64Z"/><path d="M126 64L136 50L146 64Z"/><rect x="60" y="76" width="80" height="6"/></g><g fill="#7C8FB8"><rect x="80" y="92" width="6" height="9"/><rect x="97" y="92" width="6" height="9"/><rect x="114" y="92" width="6" height="9"/></g><path d="M0 170C50 162 150 178 200 168V200H0Z" fill="#5C8FD6"/>';
+  else if(w.bg==="devin")o+='<rect width="200" height="200" fill="#DCD2F5"/><path d="M110 200L118 120L132 96L150 90L168 112L176 200Z" fill="#8A8478"/><g fill="#B9B2A4"><rect x="136" y="62" width="14" height="34"/><path d="M134 62L143 52L152 62Z"/><rect x="152" y="80" width="10" height="16"/></g><path d="M0 168C60 156 120 176 200 164V200H0Z" fill="#6E95D2"/>';
+  else if(w.bg==="cicmany"){o+='<rect width="200" height="200" fill="#3B2A22"/><g fill="none" stroke="#F3EBDD" stroke-width="3">';for(var yy=14;yy<200;yy+=46)for(var xx=8;xx<200;xx+=46)o+='<path d="M'+(xx+12)+' '+yy+'l12 12l-12 12l-12-12Z M'+(xx)+' '+(yy+34)+'h24 M'+(xx+4)+' '+(yy+40)+'l4-4l4 4l4-4l4 4l4-4"/>';o+='</g>';}
+  else if(w.bg==="sl")o+='<rect width="200" height="200" fill="#1034AF"/><circle cx="168" cy="30" r="40" fill="#FFD25A"/><path d="M0 60L200 0V24L0 84Z" fill="#0F3271" opacity=".55"/>';
+  else o+='<rect width="200" height="200" fill="#0F3271"/>';
+  /* фуяра — за спиною збоку */
+  if(w.acc==="fujara")o+='<g transform="rotate(-8 38 130)"><rect x="32" y="40" width="10" height="170" rx="4" fill="#C8925A"/><g fill="#7A4A23"><rect x="32" y="70" width="10" height="4"/><rect x="32" y="110" width="10" height="4"/><rect x="32" y="150" width="10" height="4"/><circle cx="37" cy="90" r="1.8"/><circle cx="37" cy="128" r="1.8"/><circle cx="37" cy="168" r="1.8"/></g></g>';
+  /* волосся ззаду */
+  if(w.hair==="long")o+='<path d="M58 92C54 52 78 38 100 38C122 38 146 52 142 92L148 150C140 158 126 160 118 154L116 120H84L82 154C74 160 60 158 52 150Z" fill="'+hc+'"/>';
+  if(w.hair==="ponytail")o+='<path d="M126 56C150 48 166 70 160 104C156 124 146 132 140 126C148 104 146 80 128 68Z" fill="'+hc+'"/><rect x="125" y="58" width="9" height="10" rx="3" transform="rotate(-30 129 63)" fill="#FFD25A"/>';
+  if(w.hair==="curly"){o+='<g fill="'+hc+'">';[[60,104],[140,104],[56,86],[144,86],[60,66],[140,66],[72,50],[128,50],[88,42],[112,42],[100,40]].forEach(function(p){o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="14"/>';});o+='</g>';}
+  if(w.hair==="bun")o+='<circle cx="100" cy="38" r="15" fill="'+hc+'"/>';
+  /* шия й тулуб */
+  o+='<path d="M88 112H112V146H88Z" fill="'+dk(sk,.9)+'"/>';
+  var body='M26 200C28 160 58 140 100 140C142 140 172 160 174 200Z';
+  if(w.top==="tee")o+='<path d="'+body+'" fill="#FFD25A"/><path d="M87 140Q100 156 113 140Z" fill="'+dk(sk,.9)+'"/><path d="M58 168L64 200M142 168L136 200" stroke="#E0B23C" stroke-width="3"/>';
+  else if(w.top==="hoodie")o+='<path d="'+body+'" fill="#5B6B8C"/><path d="M70 148C74 132 88 128 100 134C112 128 126 132 130 148C120 140 108 142 100 152C92 142 80 140 70 148Z" fill="#46536E"/><path d="M94 152L92 178M106 152L108 178" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><rect x="78" y="182" width="44" height="18" rx="4" fill="#4E5C7A"/>';
+  else if(w.top==="shirt")o+='<path d="'+body+'" fill="#EAF0FB"/><path d="M100 148L84 136L88 160Z M100 148L116 136L112 160Z" fill="#fff" stroke="#C9D5EE" stroke-width="1.5"/><path d="M100 150V200" stroke="#C9D5EE" stroke-width="1.5"/><g fill="#9FB3D9"><circle cx="100" cy="166" r="2"/><circle cx="100" cy="180" r="2"/><circle cx="100" cy="194" r="2"/></g>';
+  else if(w.top==="sweater")o+='<path d="'+body+'" fill="#2E8B57"/><path d="M86 141Q100 153 114 141" stroke="#1F6B42" stroke-width="7" fill="none"/><g clip-path="url(#'+u+'b)" stroke="#57B07F" stroke-width="3"><path d="M20 176H180M20 184H180"/></g>';
+  else if(w.top==="vysivka"){o+='<path d="'+body+'" fill="#FFFFFF"/><path d="M86 141Q100 153 114 141" stroke="#C62828" stroke-width="4" fill="none"/><g clip-path="url(#'+u+'b)"><rect x="92" y="148" width="16" height="60" fill="#FDECEC"/>';for(var i=0;i<5;i++){o+='<path d="M100 '+(152+i*10)+'l5 5l-5 5l-5-5Z" fill="'+(i%2?"#1D4FB8":"#C62828")+'"/>';}
+    [[52,176],[60,166],[148,176],[140,166]].forEach(function(p){o+='<path d="M'+p[0]+' '+(p[1]-5)+'l5 5l-5 5l-5-5Z" fill="#C62828"/>';});o+='</g>';}
+  else if(w.top==="lajblik")o+='<path d="'+body+'" fill="#FFFFFF"/><path d="M26 200C28 160 58 140 86 141L94 200Z M174 200C172 160 142 140 114 141L106 200Z" fill="#1F1F2B"/><g fill="#E53935"><circle cx="60" cy="168" r="4"/><circle cx="140" cy="168" r="4"/></g><g fill="#FFD25A"><circle cx="70" cy="184" r="3.5"/><circle cx="130" cy="184" r="3.5"/><circle cx="52" cy="186" r="3"/><circle cx="148" cy="186" r="3"/></g><g fill="#43A047"><circle cx="66" cy="156" r="2.5"/><circle cx="134" cy="156" r="2.5"/></g><path d="M100 150V200" stroke="#E0E0E0" stroke-width="1.5"/>';
+  else if(w.top==="dres")o+='<path d="'+body+'" fill="#1E4FD8"/><g clip-path="url(#'+u+'b)"><path d="M20 196L180 150V162L20 208Z" fill="#fff"/><path d="M20 208L180 162V174L20 220Z" fill="#E53935"/></g><path d="M88 140L100 154L112 140" stroke="#fff" stroke-width="4" fill="none"/>';
+  else o+='<path d="'+body+'" fill="#1034AF"/>';
+  /* аксесуари на шиї */
+  if(w.acc==="scarf")o+='<path d="M76 136C88 150 112 150 124 136L128 148C112 162 88 162 72 148Z" fill="#C62828"/><path d="M106 152H120V186H106Z" fill="#B02222"/><path d="M108 186V192M112 186V192M116 186V192" stroke="#B02222" stroke-width="2"/>';
+  if(w.acc==="medal")o+='<path d="M88 141L100 170L112 141" stroke="#1D4FB8" stroke-width="6" fill="none"/><path d="M93 141L100 160L107 141" stroke="#E53935" stroke-width="2" fill="none"/><circle cx="100" cy="176" r="11" fill="#F2B632" stroke="#C98E12" stroke-width="2"/><path d="M100 169l2.2 4.6l5 .6l-3.7 3.4l1 5l-4.5-2.5l-4.5 2.5l1-5l-3.7-3.4l5-.6Z" fill="#FFF1B8"/>';
+  if(w.acc==="pin")o+='<clipPath id="'+u+'p"><circle cx="136" cy="168" r="8"/></clipPath><g clip-path="url(#'+u+'p)"><rect x="126" y="158" width="20" height="6" fill="#fff"/><rect x="126" y="164" width="20" height="6" fill="#1D4FB8"/><rect x="126" y="170" width="20" height="8" fill="#E53935"/></g><circle cx="136" cy="168" r="8" fill="none" stroke="#C98E12" stroke-width="2"/>';
+  /* голова */
+  o+='<ellipse cx="64" cy="94" rx="7" ry="10" fill="'+dk(sk,.93)+'"/><ellipse cx="136" cy="94" rx="7" ry="10" fill="'+dk(sk,.93)+'"/><ellipse cx="100" cy="88" rx="37" ry="41" fill="'+sk+'"/>';
+  o+='<path d="M79 80Q86 76 93 80M107 80Q114 76 121 80" stroke="'+(w.hair==="buzz"?dk(hc,1):hc)+'" stroke-width="3.2" fill="none" stroke-linecap="round"/>';
+  o+='<ellipse cx="86" cy="92" rx="3.8" ry="4.6" fill="#2B2A33"/><ellipse cx="114" cy="92" rx="3.8" ry="4.6" fill="#2B2A33"/><circle cx="87.3" cy="90.4" r="1.3" fill="#fff"/><circle cx="115.3" cy="90.4" r="1.3" fill="#fff"/>';
+  o+='<path d="M100 96Q96.5 104 101 105" stroke="'+dk(sk,.78)+'" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="79" cy="104" r="6" fill="#F08A8A" opacity=".25"/><circle cx="121" cy="104" r="6" fill="#F08A8A" opacity=".25"/>';
+  o+='<path d="M89 111Q100 121 111 111" stroke="#8E3B3B" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  /* окуляри */
+  if(w.acc==="glasses")o+='<g stroke="#2B2A33" stroke-width="2.6" fill="rgba(255,255,255,.18)"><circle cx="86" cy="92" r="10"/><circle cx="114" cy="92" r="10"/></g><path d="M96 91Q100 88 104 91M76 90L64 87M124 90L136 87" stroke="#2B2A33" stroke-width="2.4" fill="none"/>';
+  if(w.acc==="sun")o+='<g fill="#1F1F2B"><rect x="74" y="84" width="22" height="15" rx="6"/><rect x="104" y="84" width="22" height="15" rx="6"/></g><path d="M96 89H104M74 88L64 86M126 88L136 86" stroke="#1F1F2B" stroke-width="2.6"/><path d="M79 88L85 88M109 88L115 88" stroke="#fff" stroke-width="2" opacity=".6"/>';
+  /* волосся спереду */
+  var front={
+    short:'<path d="M63 90C60 56 80 44 100 44C122 44 142 56 137 90C134 72 124 64 110 64C100 72 86 66 76 70C68 74 64 82 63 90Z" fill="'+hc+'"/>',
+    long:'<path d="M60 104C56 58 80 42 100 42C122 42 144 58 140 104C138 82 130 68 112 62C100 74 80 70 70 78C64 84 62 94 60 104Z" fill="'+hc+'"/>',
+    ponytail:'<path d="M63 88C60 56 80 44 100 44C122 44 142 56 137 88C130 70 116 62 100 62C86 62 70 70 63 88Z" fill="'+hc+'"/>',
+    curly:'',
+    bun:'<path d="M63 88C60 58 80 48 100 48C120 48 140 58 137 88C130 70 116 62 100 62C84 62 70 70 63 88Z" fill="'+hc+'"/>',
+    buzz:'<path d="M64 84C64 56 82 46 100 46C118 46 136 56 136 84C128 70 114 62 100 62C86 62 72 70 64 84Z" fill="'+hc+'" opacity=".85"/>'
+  };
+  o+=front[w.hair]!==undefined?front[w.hair]:front.short;
+  if(w.hair==="curly"){o+='<g fill="'+hc+'">';[[74,58],[90,52],[110,52],[126,58],[66,72],[134,72],[100,58]].forEach(function(p){o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="11"/>';});o+='</g>';}
+  /* головні убори */
+  if(w.hat==="cap")o+='<path d="M62 76C62 50 80 40 100 40C120 40 138 50 138 76Z" fill="#1034AF"/><path d="M100 70C124 68 152 70 162 80C142 84 118 80 100 78Z" fill="#0B2A8C"/><circle cx="100" cy="41" r="3.5" fill="#FFD25A"/>';
+  if(w.hat==="beanie")o+='<path d="M61 78C61 46 80 34 100 34C120 34 139 46 139 78Z" fill="#0F3271"/><rect x="58" y="66" width="84" height="15" rx="6" fill="#FFD25A"/><circle cx="100" cy="30" r="9" fill="#FFD25A"/>';
+  if(w.hat==="klobuk")o+='<path d="M72 62C72 40 80 30 100 30C120 30 128 40 128 62Z" fill="#1F1F2B"/><rect x="72" y="52" width="56" height="8" fill="#C62828"/><ellipse cx="100" cy="62" rx="54" ry="9" fill="#26262F"/><path d="M122 54C126 36 136 22 150 16C146 30 138 44 126 56Z" fill="#FFD25A" stroke="#C98E12" stroke-width="1.2"/><circle cx="80" cy="56" r="2.5" fill="#FFD25A"/><circle cx="88" cy="56" r="2.5" fill="#fff"/>';
+  if(w.hat==="phones")o+='<path d="M58 94C56 40 144 40 142 94" stroke="#2B2A33" stroke-width="7" fill="none"/><rect x="50" y="82" width="18" height="28" rx="8" fill="#FFD25A" stroke="#2B2A33" stroke-width="3"/><rect x="132" y="82" width="18" height="28" rx="8" fill="#FFD25A" stroke="#2B2A33" stroke-width="3"/>';
+  if(w.hat==="promo")o+='<path d="M70 66C70 52 130 52 130 66V74C120 66 80 66 70 74Z" fill="#1F1F2B"/><path d="M100 32L152 48L100 64L48 48Z" fill="#2B2A33"/><circle cx="100" cy="48" r="3" fill="#FFD25A"/><path d="M100 48L140 56V80" stroke="#FFD25A" stroke-width="3" fill="none"/><rect x="136" y="78" width="8" height="12" rx="2" fill="#FFD25A"/>';
+  return o+'</g></svg>';
+}
+
 /* ================= progress model ================= */
-function emptyProg(){return {xp:0,days:[],results:{},stats:{types:{},dia:0},mist:{},tests:{}};}
-function normProg(p){p=p||{};return {xp:p.xp||0,days:(p.days||[]).slice(),results:JSON.parse(JSON.stringify(p.results||{})),stats:{types:JSON.parse(JSON.stringify((p.stats&&p.stats.types)||{})),dia:(p.stats&&p.stats.dia)||0},mist:Object.assign({},p.mist||{}),tests:JSON.parse(JSON.stringify(p.tests||{})),updatedAt:p.updatedAt||0};}
+function emptyProg(){return {xp:0,days:[],results:{},stats:{types:{},dia:0},mist:{},tests:{},av:normAv()};}
+function normProg(p){p=p||{};return {xp:p.xp||0,days:(p.days||[]).slice(),results:JSON.parse(JSON.stringify(p.results||{})),stats:{types:JSON.parse(JSON.stringify((p.stats&&p.stats.types)||{})),dia:(p.stats&&p.stats.dia)||0},mist:Object.assign({},p.mist||{}),tests:JSON.parse(JSON.stringify(p.tests||{})),av:normAv(p.av),updatedAt:p.updatedAt||0};}
 function mergeProg(a,b){
   var out={mist:{},xp:Math.max(a.xp,b.xp),days:Array.from(new Set(a.days.concat(b.days))).sort().slice(-90),results:{},stats:{types:{},dia:Math.max(a.stats.dia,b.stats.dia)}};
   new Set(Object.keys(a.results).concat(Object.keys(b.results))).forEach(function(k){var x=a.results[k],y=b.results[k];if(!x||!y){out.results[k]=Object.assign({},x||y);return;}
@@ -2142,6 +2265,7 @@ function mergeProg(a,b){
   new Set(Object.keys(a.stats.types).concat(Object.keys(b.stats.types))).forEach(function(k){var x=a.stats.types[k]||{c:0,n:0},y=b.stats.types[k]||{c:0,n:0};out.stats.types[k]=x.n>=y.n?x:y;});
   out.tests={};var at=a.tests||{},bt=b.tests||{};new Set(Object.keys(at).concat(Object.keys(bt))).forEach(function(k){var seen={},all=((at[k]||{}).att||[]).concat((bt[k]||{}).att||[]).filter(function(x){if(seen[x.at])return false;seen[x.at]=1;return true;}).sort(function(x,y){return x.at-y.at;}).slice(-3);out.tests[k]={att:all};var op=Math.max(+((at[k]||{}).open)||0,+((bt[k]||{}).open)||0);if(op)out.tests[k].open=op;});
   var am=a.mist||{},bm=b.mist||{};new Set(Object.keys(am).concat(Object.keys(bm))).forEach(function(k){var x=am[k]||0,y=bm[k]||0;out.mist[k]=Math.abs(x)>=Math.abs(y)?x:y;});
+  var aa=normAv(a.av),ba=normAv(b.av),nw=aa.at>=ba.at?aa:ba;out.av={own:Array.from(new Set(aa.own.concat(ba.own))),wear:Object.assign({},nw.wear),at:nw.at};
   return out;
 }
 function lsGet(k){try{var r=localStorage.getItem(k);return r?JSON.parse(r):null;}catch(e){return null;}}
@@ -2160,7 +2284,7 @@ function ClaudeAPI(){
     login:function(role,login,pass){if(!db)return Promise.reject(E("offline"));return credHash(login,pass).then(function(h){return role==="teacher"?teacherFrom(h,login.toLowerCase()):studentFrom(h);});},
     restore:function(s){if(!db)return Promise.resolve(null);return (s.role==="teacher"?teacherFrom(s.hash,s.login):studentFrom(s.hash)).catch(function(e){if(e.code==="bad")return null;throw e;});},
     sessionOf:function(r){return {role:r.role,hash:r.hash,id:r.id,name:r.name,login:r.login};},
-    saveProgress:function(s,data){return db.doc("progress/"+s.id).set({xp:data.xp,days:data.days,results:data.results,stats:data.stats,mist:data.mist||{},tests:data.tests||{},updatedAt:Date.now()});},
+    saveProgress:function(s,data){return db.doc("progress/"+s.id).set({xp:data.xp,days:data.days,results:data.results,stats:data.stats,mist:data.mist||{},tests:data.tests||{},av:data.av||normAv(),updatedAt:Date.now()});},
     teacherLoad:function(){return Promise.all([db.collection("accounts").limit(1000).get(),db.collection("progress").limit(1000).get()]).then(function(r){
       var accounts=r[0].docs.map(function(d){var x=JSON.parse(JSON.stringify(d.data()));x.id=d.id;if(!Array.isArray(x.unlocked))x.unlocked=[1];return x;});
       var progress={};r[1].docs.forEach(function(d){progress[d.id]=normProg(d.data());});return {accounts:accounts,progress:progress,leads:null};});},
@@ -2196,7 +2320,7 @@ function RestAPI(){
     login:function(role,login,pass,agree){return call("login",{role:role,login:login,pass:pass,agree:!!agree,tv:TERMS_V}).then(shape);},
     restore:function(s){token=s.token;return call("me").then(shape).catch(function(e){if(e.code==="auth"||e.code==="bad")return null;throw e;});},
     sessionOf:function(r){return {role:r.role,token:r.token,id:r.id,name:r.name,login:r.login};},
-    saveProgress:function(s,data){return call("saveProgress",{progress:{xp:data.xp,days:data.days,results:data.results,stats:data.stats,mist:data.mist||{},tests:data.tests||{}}});},
+    saveProgress:function(s,data){return call("saveProgress",{progress:{xp:data.xp,days:data.days,results:data.results,stats:data.stats,mist:data.mist||{},tests:data.tests||{},av:data.av||normAv()}});},
     teacherLoad:function(){return call("teacherLoad").then(function(j){var p={};Object.keys(j.progress||{}).forEach(function(k){p[k]=normProg(j.progress[k]);});return {accounts:j.accounts||[],progress:p,leads:j.leads||[]};});},
     setLead:function(id,o){return call("setLead",Object.assign({id:id},o));},
     deleteLead:function(id){return call("deleteLead",{id:id});},
@@ -2244,7 +2368,7 @@ function record(id,correct,total){
   var pct=total?Math.round(correct/total*100):0;
   var r=S.data.results[id]?Object.assign({},S.data.results[id]):{best:0,tries:0};
   r.best=Math.max(r.best||0,pct);r.last=pct;r.tries=(r.tries||0)+1;r.at=Date.now();
-  S.data.results[id]=r;S.data.xp+=Math.round(correct*10);
+  S.data.results[id]=r;var lv0=avLevel(S.data.xp);S.data.xp+=Math.round(correct*10);if(avLevel(S.data.xp)>lv0)S.lvup=avLevel(S.data.xp);
   var t=today();if(S.data.days.indexOf(t)<0)S.data.days=S.data.days.concat([t]).slice(-90);
   save();return pct;
 }
@@ -2317,7 +2441,7 @@ function speak(text,slow){if(!("speechSynthesis" in window))return;try{window.sp
 /* ================= navigation ================= */
 var app=document.getElementById("app");
 app.addEventListener("toggle",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("side-d"))S.sideOpen=e.target.open;},true);
-function go(view,extra){if(S.view==="play"&&view!=="play"&&view!=="result"&&S.play&&S.play.set&&S.play.set.test&&!S.play.done)cutTest(S.play);
+function go(view,extra){if(view!=="result")S.lvup=0;if(S.view==="play"&&view!=="play"&&view!=="result"&&S.play&&S.play.set&&S.play.set.test&&!S.play.done)cutTest(S.play);
   if(view!=="home"&&view!=="play"&&view!=="result")S.notice="";S.view=view;if(extra)Object.assign(S,extra);if(view.indexOf("t-")===0&&!T.loaded&&!T.loading)loadTeacher();render();window.scrollTo(0,0);}
 document.getElementById("brand").addEventListener("click",function(){if(!S.session)go("login");else go(S.session.role==="teacher"?"t-students":"home");});
 function renderNav(){
@@ -2325,8 +2449,8 @@ function renderNav(){
   role.textContent=r==="teacher"?"KABINET LEKTORA":(r==="guest"?"UKÁŽKA · ДЕМО":(r?"KABINET ŠTUDENTA":""));
   function tab(v,label,match){return '<button class="tab" type="button" data-nav="'+v+'"'+(match.indexOf(S.view)>=0?' aria-current="page"':"")+'>'+label+'</button>';}
   if(r==="teacher")h=tab("t-students","Študenti",["t-students","t-student","t-new"])+tab("t-leads","Záujemcovia"+(newLeads()?' <span class="cnt">'+newLeads()+'</span>':''),["t-leads"])+tab("t-materials","Materiály",["t-materials"])+tab("t-settings","Nastavenia",["t-settings"]);
-  else if(r==="guest")h=tab("home","Cvičenia",["home","lesson","play","result","tintro"])+tab("dict","Slovník",["dict"])+'<a class="tab" href="/tarify">Tarify a zápis</a>';
-  else if(r)h=tab("home","Cvičenia",["home","lesson","play","result","tintro"])+tab("dict","Slovník",["dict"])+tab("faq","Časté otázky",["faq"])+(r==="student"?tab("settings","Nastavenia",["settings"]):"");
+  else if(r==="guest")h=tab("home","Cvičenia",["home","lesson","play","result","tintro"])+tab("dict","Slovník",["dict"])+tab("avatar","Avatar",["avatar"])+'<a class="tab" href="/tarify">Tarify a zápis</a>';
+  else if(r)h=tab("home","Cvičenia",["home","lesson","play","result","tintro"])+tab("dict","Slovník",["dict"])+(r==="student"?tab("avatar","Avatar",["avatar"]):"")+tab("faq","Časté otázky",["faq"])+(r==="student"?tab("settings","Nastavenia",["settings"]):"");
   if(r)h+='<button class="tab" type="button" data-logout>'+(r==="guest"?"Ukončiť ukážku":"Odhlásiť")+'</button>';
   nav.innerHTML=h;
 }
@@ -2403,7 +2527,8 @@ function testCard(t){var r=S.data.results[t.id],n=t.items.length;
 S.sideExp=null;
 function defaultExp(){var e={};if(S.view==="lesson"){e[LBY(S.lesson).mod]=true;return e;}var lv=stuLevel(),last=null,first=null;LESSONS.forEach(function(l){if(lvOfMod(l.mod)!==lv||hidM(l.mod))return;if(first===null)first=l.mod;if(isOpen(l.n))last=l.mod;});e[last||first||1]=true;return e;}
 function sideStats(){var open=openSets().filter(function(id){return SETS[id].type!=="test";}),done=open.filter(function(id){var r=S.data.results[id];return r&&r.best>=80;}).length,st=streakOf(S.data.days);
-  return '<div class="sstat" aria-label="Môj pokrok"><div class="sx"><b>'+S.data.xp+'</b><span>XP</span></div><div class="sd"><span><b>'+done+'</b> / '+open.length+' вправ</span><span><b>'+st+'</b> '+(st===1?"день":"дн.")+' поспіль</span></div></div>';}
+  var lv=avLevel(S.data.xp),rg=avLvlRange(lv),pc=Math.round((S.data.xp-rg.from)/(rg.to-rg.from)*100);
+  return '<div class="sstat" aria-label="Môj pokrok"><button type="button" class="savbtn" data-avopen title="Môj avatar" aria-label="Môj avatar · Úroveň '+lv+'">'+avatarSVG(avWear(S.data.av),52,"Môj avatar")+'</button><div class="slv"><div class="sx"><b>Úroveň '+lv+'</b><span>'+S.data.xp+' XP</span></div><div class="lvbar" role="progressbar" aria-label="До рівня '+(lv+1)+'" aria-valuenow="'+pc+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pc+'%"></i></div><span class="scoin">'+ICON_COIN+' '+avCoins(S.data.xp,S.data.av)+' монет · ще '+(rg.to-S.data.xp)+' XP до рівня '+(lv+1)+'</span></div><div class="sd"><span><b>'+done+'</b> / '+open.length+' вправ</span><span><b>'+st+'</b> '+(st===1?"день":"дн.")+' поспіль</span></div></div>';}
 function sideNav(){var cur=S.view==="lesson"?S.lesson:null,lvl=stuLevel();if(!S.sideExp)S.sideExp=defaultExp();if(cur&&S.sideCur!==cur){S.sideExp[LBY(cur).mod]=true;S.sideCur=cur;}
   var o=sideStats()+'<nav class="side" aria-label="Moduly a lekcie"><details class="side-d"'+(window.innerWidth>900||S.sideOpen?' open':'')+'><summary>Moduly a lekcie</summary><div class="side-b">'+lvTabs("s",lvl,levelsOf(stuMods()),stuLvInfo);
   MODULES.forEach(function(md){var ls=LESSONS.filter(function(l){return l.mod===md.n;});if(!ls.length||hidM(md.n)||md.level!==lvl)return;var ex=!!S.sideExp[md.n],opened=ls.filter(function(l){return isOpen(l.n);}).length;
@@ -2418,6 +2543,32 @@ var FAQ=[["Забув пароль — що робити?", "Напишіть с
 function viewFaq(){var h='<section class="sec"><div class="sec-h"><div><h2 class="h2">Časté otázky</h2><span class="muted">Відповіді на найчастіші запитання · не знайшли відповідь — напишіть лектору</span></div></div><div class="faq">';
   FAQ.forEach(function(q,i){h+='<details class="card faqi"'+(i===0?' open':'')+'><summary>'+esc(q[0])+'</summary><p>'+q[1]+'</p></details>';});
   return h+'</div></section>';}
+
+var ICON_COIN='<svg class="coin" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#FFD25A" stroke="#C98E12" stroke-width="1.6"/><path d="M7 7.2h4.2a2 2 0 0 1 0 4H8.6v2.6M7 11.2h4" stroke="#8A5A00" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+S.avSlot="top";S.avBuy=null;S.avMsg="";
+function viewAvatar(){var d=S.data,a=normAv(d.av),lv=avLevel(d.xp),rg=avLvlRange(lv),coins=avCoins(d.xp,a),wear=avWear(a),pc=Math.round((d.xp-rg.from)/(rg.to-rg.from)*100);
+  var h='<section class="sec"><div class="sec-h"><div><span class="eyebrow">Môj avatar · мій аватар</span><h2 class="h2">Úroveň '+lv+'</h2><span class="muted">Нові речі відкриваються з рівнем, а купуються за монети: 1 монета за кожні 5 XP. XP при покупці не зменшується.</span></div></div>';
+  if(S.avMsg)h+='<div class="ok-msg" role="status">'+esc(S.avMsg)+'</div>';
+  h+='<div class="avwrap"><div class="card avprev">'+avatarSVG(wear,220,"Môj avatar")+'<div class="avst"><div class="sx"><b>Úroveň '+lv+'</b><span>'+d.xp+' XP</span></div><div class="lvbar" role="progressbar" aria-label="До рівня '+(lv+1)+'" aria-valuenow="'+pc+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pc+'%"></i></div>'+
+    '<span class="muted" style="font-size:13px">Ще <b>'+(rg.to-d.xp)+' XP</b> до рівня '+(lv+1)+'</span><span class="avcoins">'+ICON_COIN+' <b>'+coins+'</b> монет</span></div></div>';
+  h+='<div class="avshop"><div class="avtabs" role="tablist" aria-label="Категорії речей">'+AV_SLOTS.map(function(sl){var on=S.avSlot===sl[0];return '<button type="button" role="tab" class="avtab'+(on?' on':'')+'" aria-selected="'+on+'" data-avslot="'+sl[0]+'">'+esc(sl[1])+'<span>'+esc(sl[2])+'</span></button>';}).join('')+'</div><div class="avgrid">';
+  AV_ITEMS.filter(function(it){return it.slot===S.avSlot;}).forEach(function(it){var own=avOwned(a,it),on=wear[it.slot]===it.id,lock=lv<it.lvl,poor=!own&&it.price>coins;
+    var tw=Object.assign({},wear);tw[it.slot]=it.id;var st,cls="avit";
+    if(on){st='<span class="avs on">✓ Nosím</span>';cls+=" on";}
+    else if(own)st='<span class="avs">Obliecť</span>';
+    else if(lock){st='<span class="avs lk">'+ICON_LOCK+' Úroveň '+it.lvl+'</span>';cls+=" lk";}
+    else st='<span class="avs buy'+(poor?' poor':'')+'">'+ICON_COIN+' '+it.price+'</span>';
+    if(S.avBuy===it.key&&!own&&!lock)h+='<div class="'+cls+' ask">'+avatarSVG(tw,96,it.sk)+'<b>'+esc(it.sk)+'</b><span class="muted">Kúpiť za '+it.price+' монет?</span><div class="avyn"><button class="btn" type="button" data-avyes="'+it.key+'">Kúpiť</button><button class="btn ghost" type="button" data-avno>Nie</button></div></div>';
+    else h+='<button type="button" class="'+cls+'" data-avitem="'+it.key+'"'+(lock?' aria-disabled="true"':'')+'>'+avatarSVG(tw,96,it.sk)+'<b>'+esc(it.sk)+(it.sl?' <span class="pill sk">SK</span>':'')+'</b><span class="muted">'+esc(it.ua)+'</span>'+st+'</button>';});
+  return h+'</div></div></div></section>';}
+function avPick(key){var p=key.split(":"),it=avItem(p[0],p[1]);if(!it)return;var a=normAv(S.data.av),lv=avLevel(S.data.xp);S.avMsg="";
+  if(avOwned(a,it)){a.wear[it.slot]=it.id;a.at=Date.now();S.data.av=a;S.avBuy=null;save();return render();}
+  if(lv<it.lvl){S.avMsg="«"+it.sk+"» відкриється на рівні "+it.lvl+". Виконуйте вправи, щоб отримати XP.";return render();}
+  if(it.price>avCoins(S.data.xp,a)){S.avMsg="Бракує монет: потрібно "+it.price+", у вас "+avCoins(S.data.xp,a)+". Монети — 1 за кожні 5 XP.";return render();}
+  S.avBuy=key;render();var y=app.querySelector("[data-avyes]");if(y)y.focus();}
+function avBuyOk(key){var p=key.split(":"),it=avItem(p[0],p[1]),a=normAv(S.data.av);S.avBuy=null;
+  if(!it||avOwned(a,it)||avLevel(S.data.xp)<it.lvl||it.price>avCoins(S.data.xp,a))return render();
+  a.own=a.own.concat([it.key]);a.wear[it.slot]=it.id;a.at=Date.now();S.data.av=a;S.avMsg="Kúpené: «"+it.sk+"». Аватар уже в обновці!";save();render();}
 S.pw={msg:"",err:false};
 function viewSettings(){var h='<section class="sec"><div class="sec-h"><div><h2 class="h2">Nastavenia</h2><span class="muted">Ваш акаунт: <b>'+esc(S.session.name||"")+'</b></span></div></div>';
   if(S.pw.msg)h+='<div class="'+(S.pw.err?"err":"ok-msg")+'" role="status">'+esc(S.pw.msg)+'</div>';
@@ -2628,7 +2779,7 @@ function answer(v,last){var P=S.play,c=cur();
   markMist(c.it,v>=1);P.answered=true;P.last=last;P.correct+=v;if(v<1)P.wrong.push({it:c.it,half:v>0,t:itemType()});tstat(itemType(),v);render();var nb=app.querySelector("[data-next]");if(nb)nb.focus();}
 function next(){var P=S.play;if(P.i+1>=P.items.length){finish();return;}P.i++;prepItem();render();var f=app.querySelector("#ans")||app.querySelector(".opt,.tile,[data-say]");if(f)f.focus();}
 function finishTest(P0,silent){var P=P0||S.play,n=P.items.length,c=P.correct,pct=n?Math.round(c/n*100):0;
-  var r=S.data.results[P.set.id]?Object.assign({},S.data.results[P.set.id]):{best:0,tries:0};r.best=Math.max(r.best||0,pct);r.last=pct;r.tries=(r.tries||0)+1;r.at=Date.now();S.data.results[P.set.id]=r;S.data.xp+=50;
+  var r=S.data.results[P.set.id]?Object.assign({},S.data.results[P.set.id]):{best:0,tries:0};r.best=Math.max(r.best||0,pct);r.last=pct;r.tries=(r.tries||0)+1;r.at=Date.now();S.data.results[P.set.id]=r;var lv0=avLevel(S.data.xp);S.data.xp+=50;if(avLevel(S.data.xp)>lv0)S.lvup=avLevel(S.data.xp);
   var t=today();if(S.data.days.indexOf(t)<0)S.data.days=S.data.days.concat([t]).slice(-90);
   S.data.tests=S.data.tests||{};var T0=S.data.tests[P.set.id]||{att:[]};var now=Date.now();T0.att=keepAtt((T0.att||[]).concat([{at:now,s:c,n:n,a:P.log,d:P.open?Math.round((Math.min(now,P.deadline||now)-P.open)/1000):0,auto:!!P.auto,cut:!!P.cut&&!P.auto}]));S.data.tests[P.set.id]=T0;
   P.done=true;lsSet(tKey(P.set.id),null);save();if(silent)return;P.result={test:true,auto:P.auto};go("result");}
@@ -2658,10 +2809,10 @@ function renderCards(){
 }
 function viewResult(){
   var P=S.play,r=P.result;
-  if(r.test)return '<div class="stage res"><img src="img/party.webp" alt="Персонаж святкує"><span class="eyebrow">'+esc(P.set.title)+'</span><span class="big" style="font-size:40px">Test odoslaný!</span><span>+50 XP</span>'+(r.auto?'<p><b>Час вийшов</b> — тест надіслано автоматично з тими відповідями, які ви встигли дати.</p>':'')+'<p>Дякуємо! Ваші відповіді надіслано лектору. Результат і розбір помилок ви обговорите разом на уроці.</p><div class="acts"><button class="btn" type="button" data-home>Domov</button></div></div>';
+  if(r.test)return (S.lvup?'<div class="lvup" role="status">'+avatarSVG(avWear(S.data.av),64,"Môj avatar")+'<div><b>Nová úroveň '+S.lvup+'!</b><span>Новий рівень — у магазині аватара відкрилися нові речі.</span></div><button class="btn" type="button" data-avopen>Avatar</button></div>':'')+'<div class="stage res"><img src="img/party.webp" alt="Персонаж святкує"><span class="eyebrow">'+esc(P.set.title)+'</span><span class="big" style="font-size:40px">Test odoslaný!</span><span>+50 XP</span>'+(r.auto?'<p><b>Час вийшов</b> — тест надіслано автоматично з тими відповідями, які ви встигли дати.</p>':'')+'<p>Дякуємо! Ваші відповіді надіслано лектору. Результат і розбір помилок ви обговорите разом на уроці.</p><div class="acts"><button class="btn" type="button" data-home>Domov</button></div></div>';
   var good=r.pct>=80;var partialNote=r.partial?'<p class="muted" style="font-size:13px">Вправу завершено достроково — завдання без відповіді зараховано як 0.</p>':'';
   var msg=r.pct===100?"Výborne! Бездоганно.":good?"Veľmi dobre! Тема засвоєна.":r.pct>=50?"Dobre. Повторіть ще раз — і буде краще.":"Варто повторити правило в шпаргалці й спробувати знову.";
-  var h='<div class="stage res"><img src="img/'+(good?"party":"think")+'.webp" alt="'+(good?"Персонаж святкує":"Персонаж замислився")+'"><span class="eyebrow">'+esc(P.set.title)+'</span><span class="big">'+r.pct+' %</span><span>'+fnum(r.c)+' з '+r.n+' балів · +'+Math.round(r.c*10)+' XP</span><p>'+esc(msg)+'</p>'+partialNote;
+  var h=(S.lvup?'<div class="lvup" role="status">'+avatarSVG(avWear(S.data.av),64,"Môj avatar")+'<div><b>Nová úroveň '+S.lvup+'!</b><span>Новий рівень — у магазині аватара відкрилися нові речі.</span></div><button class="btn" type="button" data-avopen>Avatar</button></div>':'')+'<div class="stage res"><img src="img/'+(good?"party":"think")+'.webp" alt="'+(good?"Персонаж святкує":"Персонаж замислився")+'"><span class="eyebrow">'+esc(P.set.title)+'</span><span class="big">'+r.pct+' %</span><span>'+fnum(r.c)+' з '+r.n+' балів · +'+Math.round(r.c*10)+' XP</span><p>'+esc(msg)+'</p>'+partialNote;
   if(P.wrong.length){h+='<div class="rev"><b>Помилки:</b>';P.wrong.forEach(function(w){var it=w.it;var q=it.q?it.q.replace("___","…"):it.opts?it.opts.join(" · "):(it.ua||it.say);var a=Array.isArray(it.a)?it.a[0]:it.a;if(it.opts&&!it.q)a=it.a+" — зайве";else if(w.t==="error"&&it.why)a=it.a+" ✗ → "+it.why;h+='<div'+(w.half?' class="h"':'')+'>'+esc(q)+' → <b>'+esc(a)+'</b>'+(w.half?' <span class="muted">(0,5 бала: правопис)</span>':'')+'</div>';});h+='</div>';}
   return h+'<div class="acts"><button class="btn" type="button" data-start="'+P.set.id+'">Znova</button>'+(P.set.lesson?'<button class="btn ghost" type="button" data-lesson="'+P.set.lesson+'">'+esc(lLbl(P.set.lesson).replace(/^Prijímačky /,'Prijímačky · Lekcia ').replace(/^(\d+)$/,'Lekcia $1'))+'</button>':'')+'<button class="btn ghost" type="button" data-home>Domov</button></div></div>';
 }
@@ -2744,7 +2895,7 @@ function viewTStudents(){
   rows.sort(function(x,y){return (order[x.t.k]-order[y.t.k])||((y.s.last||0)-(x.s.last||0));});
   h+='<div class="grid">';
   rows.forEach(function(x){var a=x.a,s=x.s;
-    h+='<div class="card stu"><div class="row"><h3>'+esc(a.name)+(a.demo?' <span class="pill type">ukážka</span>':'')+(accCourses(a).indexOf("prij")>=0?' <span class="pill revp">'+(accCourses(a).length>1?'+ ':'')+'PRIJÍMAČKY</span>':'')+'</h3>'+statusPill(a)+'</div>'+
+    var ap=progOf(a.id);h+='<div class="card stu"><div class="row"><h3 class="stuh">'+avatarSVG(avWear(normAv(ap.av)),40,"Avatar · "+a.name)+'<span>'+esc(a.name)+(a.demo?' <span class="pill type">ukážka</span>':'')+(accCourses(a).indexOf("prij")>=0?' <span class="pill revp">'+(accCourses(a).length>1?'+ ':'')+'PRIJÍMAČKY</span>':'')+' <span class="pill type">Úr. '+avLevel(ap.xp||0)+'</span></span></h3>'+statusPill(a)+'</div>'+
       '<span class="muted" style="font-size:13px">Уроки: <b>'+esc(unlockedTxt(a.unlocked))+'</b>'+(a.unlocked.filter(function(x){return typeof x==="string";}).length?' · <b>'+esc(a.unlocked.filter(function(x){return typeof x==="string";}).map(function(g){return "Test "+g.slice(1);}).join(", "))+'</b>':'')+' · '+esc(ago(s.last))+(s.avg!==null?' · середнє '+s.avg+' %':'')+'</span>'+
       (balPill(a)?'<span>'+balPill(a)+'</span>':'')+'<p class="tip '+x.t.k+'">'+esc(x.t.t)+'</p>'+
       '<button class="btn sm" type="button" data-tstudent="'+esc(a.id)+'" style="align-self:flex-start">Відкрити →</button></div>';});
@@ -2846,7 +2997,7 @@ function viewTStudent(){
   var a=T.accounts.find(function(x){return x.id===T.sel;});
   if(!a)return '<button class="back" type="button" data-nav2="t-students">← Moji študenti</button><div class="card empty">Учня не знайдено.</div>';
   var s=summary(a),p=s.p;
-  var h='<button class="back" type="button" data-nav2="t-students">← Moji študenti</button><div class="sec-h"><div><span class="eyebrow">Študent'+(a.demo?' · ukážka':'')+'</span><h2 class="h2">'+esc(a.name)+'</h2><span class="muted">Логін: <b>'+esc(a.login)+'</b> · '+p.xp+' XP · '+s.streak+' дн. поспіль · '+esc(ago(s.last))+'</span><br><span class="muted" style="font-size:13px">'+(a.terms&&a.terms.at?'Умови використання прийнято '+new Date(a.terms.at).toLocaleDateString("uk-UA"):'Умови використання ще не прийнято (учень ще не входив після їх появи)')+'</span></div>'+statusPill(a)+'</div>';
+  var h='<button class="back" type="button" data-nav2="t-students">← Moji študenti</button><div class="sec-h"><div><span class="eyebrow">Študent'+(a.demo?' · ukážka':'')+'</span><h2 class="h2 stuh">'+avatarSVG(avWear(normAv(p.av)),56,"Avatar · "+a.name)+'<span>'+esc(a.name)+'</span></h2><span class="muted">Логін: <b>'+esc(a.login)+'</b> · Úroveň '+avLevel(p.xp||0)+' · '+p.xp+' XP · '+s.streak+' дн. поспіль · '+esc(ago(s.last))+'</span><br><span class="muted" style="font-size:13px">'+(a.terms&&a.terms.at?'Умови використання прийнято '+new Date(a.terms.at).toLocaleDateString("uk-UA"):'Умови використання ще не прийнято (учень ще не входив після їх появи)')+'</span></div>'+statusPill(a)+'</div>';
   if(T.creds)h+=credsBlock();
   if(T.msg)h+='<div class="'+(T.msgErr?"err":"ok-msg")+'">'+esc(T.msg)+'</div>';
   if(T.stabFor!==a.id){T.stab="o";T.stabFor=a.id;T.jform=null;T.jall=false;}
@@ -3018,6 +3169,7 @@ function render(){
   if(v==="login")h=viewLogin();
   else if(v==="home")h=viewHome();
   else if(v==="dict")h=viewDict();
+  else if(v==="avatar")h=(S.session.role==="student"||S.session.role==="guest")?viewAvatar():viewHome();
   else if(v==="faq")h=viewFaq();
   else if(v==="settings")h=S.session.role==="student"?viewSettings():viewHome();
   else if(v==="tintro")h=viewTIntro();
@@ -3054,6 +3206,11 @@ app.addEventListener("click",function(e){
   if(b.hasAttribute("data-start"))return start(b.getAttribute("data-start"));
   if(b.hasAttribute("data-lesson"))return go("lesson",{lesson:+b.getAttribute("data-lesson")});
   if(b.hasAttribute("data-home"))return go("home");
+  if(b.hasAttribute("data-avopen")){S.avMsg="";S.avBuy=null;return go("avatar");}
+  if(b.hasAttribute("data-avslot")){S.avSlot=b.getAttribute("data-avslot");S.avBuy=null;S.avMsg="";return render();}
+  if(b.hasAttribute("data-avitem"))return avPick(b.getAttribute("data-avitem"));
+  if(b.hasAttribute("data-avyes"))return avBuyOk(b.getAttribute("data-avyes"));
+  if(b.hasAttribute("data-avno")){S.avBuy=null;return render();}
   if(b.hasAttribute("data-quit")){if(P&&playStarted(P)&&!P.quitAsk){P.quitAsk=true;render();var qb=app.querySelector("[data-quit-no]");if(qb)qb.focus();window.scrollTo(0,0);return;}return quitPlay();}
   if(b.hasAttribute("data-quit-ok"))return quitSubmit();
   if(b.hasAttribute("data-tbegin"))return start(b.getAttribute("data-tbegin"),true);
