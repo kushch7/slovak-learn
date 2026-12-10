@@ -3,7 +3,10 @@ import crypto from "node:crypto";
 
 const SECRET = process.env.SESSION_SECRET || "";
 const KEY = crypto.createHash("sha256").update(process.env.DATA_KEY || "").digest();
-const LESSONS = Array.from({ length: 60 }, (_, i) => i + 1);
+const LESSONS = Array.from({ length: 60 }, (_, i) => i + 1).concat(Array.from({ length: 30 }, (_, i) => i + 101));
+/* Курси: main — основний (уроки 1–100), prij — «Prijímačky» (уроки 101+) */
+const COURSES = ["main", "prij"];
+const cleanCourses = (arr) => { const c = [...new Set((Array.isArray(arr) ? arr : []).map(String).filter((x) => COURSES.includes(x)))]; return c.length ? COURSES.filter((x) => c.includes(x)) : ["main"]; };
 
 /* ---------- encryption: every stored record is AES-256-GCM encrypted ---------- */
 function enc(obj) {
@@ -106,7 +109,7 @@ function verifyFileToken(t) {
   try { const p = JSON.parse(Buffer.from(body, "base64url").toString("utf8")); return p.f === 1 && p.exp > Date.now() ? p : null; } catch { return null; }
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const publicAcc = (a) => ({ id: a.id, name: a.name, login: a.login, createdAt: a.createdAt, note: a.note || "", unlocked: a.unlocked || [1], tcfg: a.tcfg || {}, hide: a.hide || [], mopen: a.mopen || [], demo: !!a.demo, terms: a.terms || null, log: a.log || [], pay: a.pay || [] });
+const publicAcc = (a) => ({ id: a.id, name: a.name, login: a.login, createdAt: a.createdAt, note: a.note || "", unlocked: a.unlocked || [1], tcfg: a.tcfg || {}, hide: a.hide || [], mopen: a.mopen || [], courses: cleanCourses(a.courses), demo: !!a.demo, terms: a.terms || null, log: a.log || [], pay: a.pay || [] });
 const cleanLessons = (arr) => {
   const list = Array.isArray(arr) ? arr : [];
   const lessons = [...new Set(list.map(Number).filter((n) => LESSONS.includes(n)))].sort((a, b) => a - b);
@@ -228,7 +231,7 @@ export default async function handler(req, res) {
       const tv = Math.max(1, Math.min(99, parseInt(body.tv, 10) || 1));
       if (!acc.terms || acc.terms.v !== tv) { acc.terms = { v: tv, at: Date.now() }; await writeOne(accPath(acc.id), acc); }
       const progress = await readOne(progPath(acc.id));
-      return send(res, 200, { role: "student", id: acc.id, name: acc.name, unlocked: acc.unlocked || [1], tcfg: acc.tcfg || {}, hide: acc.hide || [], mopen: acc.mopen || [], progress, token: sign({ r: "s", id: acc.id, pv: acc.pv || 1, exp: Date.now() + 60 * DAY }), ft: fileToken("s", acc.id, acc.pv || 1) });
+      return send(res, 200, { role: "student", id: acc.id, name: acc.name, unlocked: acc.unlocked || [1], tcfg: acc.tcfg || {}, hide: acc.hide || [], mopen: acc.mopen || [], courses: cleanCourses(acc.courses), progress, token: sign({ r: "s", id: acc.id, pv: acc.pv || 1, exp: Date.now() + 60 * DAY }), ft: fileToken("s", acc.id, acc.pv || 1) });
     }
 
     /* ----- public: request from the level test (no login) ----- */
@@ -257,7 +260,7 @@ export default async function handler(req, res) {
       if (!acc || (acc.pv || 1) !== auth.pv) return send(res, 401, { error: "auth" });
       if (action === "me") {
         const progress = await readOne(progPath(acc.id));
-        return send(res, 200, { role: "student", id: acc.id, name: acc.name, unlocked: acc.unlocked || [1], tcfg: acc.tcfg || {}, hide: acc.hide || [], mopen: acc.mopen || [], progress, ft: fileToken("s", acc.id, acc.pv || 1) });
+        return send(res, 200, { role: "student", id: acc.id, name: acc.name, unlocked: acc.unlocked || [1], tcfg: acc.tcfg || {}, hide: acc.hide || [], mopen: acc.mopen || [], courses: cleanCourses(acc.courses), progress, ft: fileToken("s", acc.id, acc.pv || 1) });
       }
       if (action === "saveProgress") {
         const data = cleanProgress(body.progress);
@@ -304,7 +307,9 @@ export default async function handler(req, res) {
       const accs = await allAccounts();
       if (login === cfg.login || accs.some((a) => a.login === login)) return send(res, 409, { error: "exists" });
       const id = "s_" + Array.from(crypto.randomBytes(10)).map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
-      const acc = { id, name, login, pass: hashPass(pass), pv: 1, createdAt: Date.now(), note: "", unlocked: [1], hide: Array.from({ length: 19 }, (_, i) => i + 2), mopen: [] };
+      const courses = cleanCourses(body.courses);
+      const unlocked = [...(courses.includes("main") ? [1] : []), ...(courses.includes("prij") ? [101] : [])];
+      const acc = { id, name, login, pass: hashPass(pass), pv: 1, createdAt: Date.now(), note: "", unlocked, courses, hide: Array.from({ length: 19 }, (_, i) => i + 2).concat([22, 23, 24, 25, 26]), mopen: [] };
       await writeOne(accPath(id), acc);
       return send(res, 200, { account: publicAcc(acc) });
     }
@@ -323,7 +328,7 @@ export default async function handler(req, res) {
     if (action === "setHidden") {
       if (!acc) return send(res, 404, { error: "notfound" });
       const mods = Array.isArray(body.mods) ? body.mods : [];
-      acc.hide = [...new Set(mods.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 20))].sort((a, b) => a - b);
+      acc.hide = [...new Set(mods.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 40))].sort((a, b) => a - b);
       await writeOne(accPath(acc.id), acc);
       return send(res, 200, { ok: true, hide: acc.hide });
     }
@@ -333,6 +338,12 @@ export default async function handler(req, res) {
       acc.mopen = [...new Set(keys.map(String).filter((k) => /^[chp]\d{1,3}$/.test(k)))].slice(0, 400).sort();
       await writeOne(accPath(acc.id), acc);
       return send(res, 200, { ok: true, mopen: acc.mopen });
+    }
+    if (action === "setCourses") {
+      if (!acc) return send(res, 404, { error: "notfound" });
+      acc.courses = cleanCourses(body.courses);
+      await writeOne(accPath(acc.id), acc);
+      return send(res, 200, { ok: true, courses: acc.courses });
     }
     if (action === "setTestCfg") {
       if (!acc) return send(res, 404, { error: "notfound" });

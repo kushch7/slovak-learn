@@ -10,7 +10,12 @@ const DIR = path.join(process.cwd(), "api", "_files");
 /* Перший урок кожного модуля (A1: модулі 1–4 по 6 уроків, модуль 5 — уроки 25–30).
    Новий модуль → додайте сюди номер його першого уроку (так само, як mod у LESSONS в index.html). */
 const MODULE_STARTS = [1, 7, 13, 19, 25, 31, 37];
-const moduleOf = (n) => MODULE_STARTS.filter((x) => x <= n).length;
+/* Курс «Prijímačky»: уроки 101+ (у курсі — Lekcia 1, 2…), модулі 21–26 = блоки A–F.
+   Перший урок кожного блоку → номер модуля (так само, як mod у LESSONS в index.html). */
+const PRIJ_STARTS = [[101, 21], [103, 22], [110, 23], [112, 24], [113, 25], [115, 26]];
+const moduleOf = (n) => n > 100 ? PRIJ_STARTS.filter((x) => x[0] <= n).pop()[1] : MODULE_STARTS.filter((x) => x <= n).length;
+const courseOf = (n) => (n > 100 ? "prij" : "main");
+const accCourses = (acc) => (Array.isArray(acc.courses) && acc.courses.length ? acc.courses : ["main"]);
 
 function page(res, code, msg) {
   res.statusCode = code;
@@ -34,9 +39,9 @@ export default async function handler(req, res) {
     } else if (tok.r === "s") {
       const acc = await findAccount(tok.id);
       if (acc && (acc.pv || 1) === tok.pv) {
-        const m = f.match(/^l(\d{1,2})-(tahak|domaca-uloha|precvicovanie)$/);
+        const m = f.match(/^l(\d{1,3})-(tahak|domaca-uloha|precvicovanie)$/);
         const hidden = (acc.hide || []).map(Number);
-        ok = f === "prirucka-student" || (!!m && (acc.unlocked || [1]).map(Number).includes(+m[1]) && !hidden.includes(moduleOf(+m[1])) && (acc.mopen || []).includes(({ tahak: "c", "domaca-uloha": "h", precvicovanie: "p" })[m[2]] + (+m[1])));
+        ok = f === "prirucka-student" || (!!m && accCourses(acc).includes(courseOf(+m[1])) && (acc.unlocked || [1]).map(Number).includes(+m[1]) && !hidden.includes(moduleOf(+m[1])) && (acc.mopen || []).includes(({ tahak: "c", "domaca-uloha": "h", precvicovanie: "p" })[m[2]] + (+m[1])));
       }
     }
     if (!ok) return page(res, 403, "Цей матеріал вам ще недоступний. Його відкриє лектор після заняття.");
