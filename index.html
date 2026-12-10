@@ -253,6 +253,15 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .side .lvtabs{margin:4px 0 10px;gap:6px}.side .lvt{padding:7px 10px}.side .lvt b{font-size:15px}.side .lvt span{font-size:11px}
 .modh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 14px;background:var(--hdr);color:#fff}.modh b{color:var(--accent);font-size:13px;letter-spacing:.4px;text-transform:uppercase}.modh span{font-weight:700}
 .grid .modh{grid-column:1/-1}
+button.modh.modc{width:100%;border:0;font:inherit;text-align:left;cursor:pointer;background:var(--surface);color:var(--navy);border:1px solid var(--line);border-left:6px solid var(--hdr);padding:12px 14px}
+button.modh.modc b{color:var(--blue)}button.modh.modc:hover{border-color:var(--blue)}
+.modc .modsum{font-weight:500;font-size:13px;color:var(--muted);flex:1 1 220px}.modc .modtog{font-size:13px;font-weight:800;color:var(--blue);margin-left:auto}
+.grid .modnext{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:12px 14px;border:1px dashed var(--line);color:var(--navy);font-size:14px;line-height:1.5}
+.modnext b{font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}.modnext span:nth-child(2){flex:1 1 240px;font-weight:700}
+.stabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin:6px 0 4px;overflow-x:auto}
+.stab{flex:none;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 16px;font:inherit;font-weight:800;font-size:15px;color:var(--muted);cursor:pointer;min-height:44px}
+.stab.on{color:var(--navy);border-bottom-color:var(--blue)}.stab:hover{color:var(--blue)}
+@media (max-width:520px){.stab{padding:10px 9px;font-size:13.5px}}
 .smat{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 .matbtn:hover{background:var(--soft);color:var(--blue)}
 details>summary{cursor:pointer;min-height:28px}
@@ -1960,9 +1969,16 @@ var TYPE_LABEL={chyby:"Chyby",choice:"Výber",type:"Písanie",match:"Spájanie",
 var MODULES=[{n:1,level:"A1",title:"Prvé kroky",ua:"Перші кроки"},{n:2,level:"A1",title:"V meste",ua:"У місті"},{n:3,level:"A1",title:"Domov",ua:"Дім"},{n:4,level:"A1",title:"Úrady a služby",ua:"Установи й послуги"},{n:5,level:"A1",title:"Práca a voľný čas",ua:"Робота й дозвілля"},{n:6,level:"A2",title:"Môj príbeh",ua:"Моя історія"},{n:7,level:"A2",title:"Ľudia okolo mňa",ua:"Люди навколо мене"}];
 function modOf(m){return MODULES.find(function(x){return x.n===m;})||{n:m,level:"",title:"Modul "+m,ua:""};}
 function modLabel(m){var x=modOf(m);return (x.level?x.level+" · ":"")+"Modul "+x.n+" · "+x.title;}
-function modRowStudent(m){var x=modOf(m),nm=activeMist(m).length,canMix=buildMix(m).length>0,r=S.data.results["mix-"+m],b="";
+function modLessons(m){return LESSONS.filter(function(l){return l.mod===m;});}
+function modSummaryRow(m){var x=modOf(m),ls=modLessons(m),op=ls.filter(function(l){return isOpen(l.n);}),tot=0,dn=0;
+  op.forEach(function(l){tot+=l.sets.length;dn+=lessonDone(l);});
+  var bits=[op.length+' z '+ls.length+' lekcií',(tot?Math.round(dn/tot*100):0)+' % cvičení hotovo'];
+  testsOf(m).forEach(function(t){var rec=(S.data.tests||{})[t.id];if(rec&&rec.att&&rec.att.length)bits.push(t.title.split(" · ")[0]+' ✓');});
+  return '<button type="button" class="modh modc" data-mexp="'+m+'" aria-expanded="false"><b>'+esc((x.level?x.level+" · ":"")+"Modul "+x.n)+'</b><span>'+esc(x.title)+'</span><span class="modsum">'+esc(bits.join(" · "))+'</span><span class="modtog">Ukázať ▾</span></button>';}
+function modRowStudent(m,canHide){var x=modOf(m),nm=activeMist(m).length,canMix=buildMix(m).length>0,r=S.data.results["mix-"+m],b="";
   if(canMix)b+='<button class="modbtn" type="button" data-start="mix-'+m+'">∑ Opakovanie'+(r?' · '+r.best+' %':'')+'</button>';
   if(nm)b+='<button class="modbtn warnb" type="button" data-start="chyby-'+m+'">! Moje chyby · '+nm+'</button>';
+  if(canHide)b+='<button class="modbtn" type="button" data-mexp="'+m+'" aria-expanded="true">Skryť ▴</button>';
   return '<div class="modh"><b>'+esc((x.level?x.level+" · ":"")+"Modul "+x.n)+'</b><span>'+esc(x.title)+(x.ua?' · '+esc(x.ua):'')+'</span>'+(b?'<span class="modacts">'+b+'</span>':'')+'</div>';}
 function hidM(m){if(S.session&&S.session.role==="guest")return m!==LESSONS[DEMO_LESSONS[0]-1].mod;return !!(S.session&&S.session.role==="student"&&S.hide&&S.hide.indexOf(m)>=0);}
 function modOfKey(k){if(typeof k==="number")return (LESSONS[k-1]||{}).mod;var m=/^t(\d+)$/.exec(k);return m?+m[1]:null;}
@@ -2367,9 +2383,14 @@ function viewHome(){
   if(guest)h+='<div class="card demo" style="margin-top:16px"><div class="t"><b>Це демо-версія Slovak Learn</b><span class="muted">Тут відкритий лише урок 1 «'+esc(LESSONS[DEMO_LESSONS[0]-1].title)+'». Учні школи отримують увесь курс A1–B2: онлайн-вправи до кожного уроку, тести модулів, шпаргалки й домашні завдання в PDF, а лектор бачить їхній прогрес.</span></div><a class="btn y a" href="/tarify">Тарифи та запис →</a></div>';
   var lvl=stuLevel(),lvs=levelsOf(stuMods());
   h+='<section class="sec"><div class="sec-h"><h2>Lekcie'+(lvs.length>1?'':' · '+lvl)+'</h2><span class="muted">'+(guest?"У демо-версії відкритий лише перший урок":"Нові уроки відкриває лектор після заняття")+'</span></div>'+lvTabs("h",lvl,lvs,function(lv){return (LEVEL_UA[lv]||"")+" · "+stuLvInfo(lv);})+'<div class="grid">';
-  var lastMod=null;LESSONS.forEach(function(l){if(hidM(l.mod)||lvOfMod(l.mod)!==lvl)return;
-    if(l.mod!==lastMod){lastMod=l.mod;h+=modRowStudent(l.mod);}
-    h+=lessonCard(l);if(lastOfMod(l)&&!guest)testsOf(l.mod).forEach(function(t){h+=testCard(t);});});
+  var mods=[];LESSONS.forEach(function(l){if(!hidM(l.mod)&&lvOfMod(l.mod)===lvl&&mods.indexOf(l.mod)<0)mods.push(l.mod);});
+  var opened=mods.filter(function(m){return modLessons(m).some(function(l){return isOpen(l.n);})||(!guest&&testsOf(m).some(function(t){return setOpenFor(S.unlocked,t);}));});
+  var cur=opened.length?opened[opened.length-1]:mods[0],locked=[];S.mexp=S.mexp||{};
+  mods.forEach(function(m){
+    if(opened.indexOf(m)<0&&m!==cur){locked.push(m);return;}
+    if(m!==cur&&!S.mexp[m]){h+=modSummaryRow(m);return;}
+    h+=modRowStudent(m,m!==cur);modLessons(m).forEach(function(l){h+=lessonCard(l);});if(!guest)testsOf(m).forEach(function(t){h+=testCard(t);});});
+  if(locked.length)h+='<div class="modnext"><b>Ďalej</b><span>'+locked.map(function(m){var x=modOf(m);return esc("Modul "+x.n+" · "+x.title);}).join("<br>")+'</span><span class="muted">'+(guest?'у повному курсі':'відкриються після занять')+'</span></div>';
   return h+'</div></section>';
 }
 var ST_MAT={deck:"Prezentácia z hodiny",cheat:"Ťahák",hw:"Domáca úloha",ex:"Precvičovanie"};var MAT_KEY={cheat:"c",hw:"h",ex:"p"};
@@ -2742,10 +2763,11 @@ function viewTStudent(){
   var h='<button class="back" type="button" data-nav2="t-students">← Moji študenti</button><div class="sec-h"><div><span class="eyebrow">Študent'+(a.demo?' · ukážka':'')+'</span><h2 class="h2">'+esc(a.name)+'</h2><span class="muted">Логін: <b>'+esc(a.login)+'</b> · '+p.xp+' XP · '+s.streak+' дн. поспіль · '+esc(ago(s.last))+'</span><br><span class="muted" style="font-size:13px">'+(a.terms&&a.terms.at?'Умови використання прийнято '+new Date(a.terms.at).toLocaleDateString("uk-UA"):'Умови використання ще не прийнято (учень ще не входив після їх появи)')+'</span></div>'+statusPill(a)+'</div>';
   if(T.creds)h+=credsBlock();
   if(T.msg)h+='<div class="'+(T.msgErr?"err":"ok-msg")+'">'+esc(T.msg)+'</div>';
-  h+='<section class="sec"><h2 class="h3">Що зробити</h2><div class="adv">';
-  advice(a).slice(0,4).forEach(function(x){h+='<div class="'+x.k+'">'+esc(x.t)+'</div>';});
-  h+='</div></section>';
-  h+=journalSec(a);
+  if(T.stabFor!==a.id){T.stab="o";T.stabFor=a.id;T.jform=null;T.jall=false;}
+  var bal=balOf(a),tabs=[["o","Огляд"],["j","Заняття й оплата"+(bal.any&&bal.left<=1?" ●":"")],["l","Уроки й тести"]];
+  h+='<div class="stabs" role="tablist" aria-label="Розділи картки учня">'+tabs.map(function(t){var on=T.stab===t[0];return '<button type="button" role="tab" class="stab'+(on?' on':'')+'" aria-selected="'+on+'" data-stab="'+t[0]+'">'+esc(t[1])+'</button>';}).join("")+'</div>';
+  if(T.stab==="j")return h+journalSec(a);
+  if(T.stab==="o")return h+overviewTab(a,s,p);
   h+='<section class="sec"><div class="sec-h"><h2 class="h3">Доступ до уроків</h2><span class="muted" style="font-size:13px">Замок — відкрити або закрити учню вправи до уроку · кнопки Ťahák / Domáca úloha / Precvičovanie — доступ учня до PDF. Самі PDF — у вкладці «Materiály».</span></div>';
   var allLv=levelsOf(LESSONS.map(function(l){return l.mod;}));
   if(!T.slvl||T.slvlFor!==a.id||allLv.indexOf(T.slvl)<0){var lastU=null;LESSONS.forEach(function(l){if(a.unlocked.indexOf(l.n)>=0)lastU=lvOfMod(l.mod);});T.slvl=lastU||allLv[0];T.slvlFor=a.id;}
@@ -2759,7 +2781,14 @@ function viewTStudent(){
       (on&&v.length?'<span class="prog"><i style="width:'+av+'%;background:'+col+'"></i></span>':'')+matToggles(a,l.n)+'</div></div>';
     if(lastOfMod(l))testsOf(l.mod).forEach(function(t){var ton=a.unlocked.indexOf(t.gate)>=0,r=p.results[t.id];
       h+='<div class="li lrow tst'+(ahide.indexOf(l.mod)>=0?' hidm':'')+'"><button class="lock" type="button" data-toggle="'+t.gate+'" aria-pressed="'+ton+'" aria-label="'+(ton?"Закрити":"Відкрити")+' '+esc(t.title)+'">'+(ton?"✓":ICON_LOCK)+'</button><div class="t"><b>'+esc(t.title)+' <span class="pill revp">TEST</span></b><span class="muted" style="font-size:13px">'+(ton?(r?'найкращий результат '+r.best+' % · спроб: '+r.tries:'тест відкрито, учень ще не проходив'):'тест закритий — відкривається окремо від уроку '+t.lesson)+'</span>'+tModeCtl(a,t,p)+'</div></div>'+testReview(t,p);});});
+  return h+'</div></section>';
+}
+
+function overviewTab(a,s,p){var h='<section class="sec"><h2 class="h3">Що зробити</h2><div class="adv">';
+  advice(a).slice(0,4).forEach(function(x){h+='<div class="'+x.k+'">'+esc(x.t)+'</div>';});
   h+='</div></section>';
+  var bal=balOf(a),lg=(a.log||[]).slice().sort(function(x,y){return x.d<y.d?1:-1;})[0],un=nums(a.unlocked);
+  h+='<div class="strip"><span>Відкрито уроків: <b>'+esc(un.length?rangeTxt(un):"—")+'</b></span><span>Останнє заняття: <b>'+(lg?esc(fmtDay(lg.d))+(lg.n?' · урок '+lg.n:''):'—')+'</b></span><span>'+(bal.any?'Оплачених уроків лишилось: <b style="color:'+(bal.left<0?"var(--bad)":bal.left<=1?"var(--warn)":"var(--good)")+'">'+bal.left+'</b>':'Журнал оплат ще порожній')+'</span></div>';
   h+='<details class="card"><summary><b>Усі вправи детально</b></summary><div class="tbl" style="margin-top:12px"><table><thead><tr><th>Lekcia</th><th>Cvičenie</th><th>Typ</th><th>Najlepšie</th><th>Pokusy</th><th>Dátum</th></tr></thead><tbody>';
   ALL_SETS.forEach(function(id){var st=SETS[id],r=p.results[id];h+='<tr><td class="n">'+st.lesson+'</td><td>'+esc(st.title)+'</td><td>'+TYPE_LABEL[st.type]+'</td><td class="n">'+(r?(r.best>=80?'<span class="pill done">':r.best>=60?'<span class="pill warn">':'<span class="pill weak">')+r.best+' %</span>':'<span class="muted">—</span>')+'</td><td class="n">'+(r?r.tries:0)+'</td><td class="n">'+(r?esc(fmtDate(r.at)):"—")+'</td></tr>';});
   var ty=["choice","odd","error","type","listen","order","match","cards"].map(function(k){var t=p.stats.types[k];return t&&t.n?TYPE_LABEL[k]+": "+Math.round(t.c/t.n*100)+" %":null;}).filter(Boolean);
@@ -2802,24 +2831,25 @@ function journalSec(a){
   var h='<section class="sec"><div class="sec-h"><h2 class="h3">Заняття й оплата</h2><span class="muted" style="font-size:13px">Бачите лише ви</span></div>';
   h+='<div class="strip"><span>Оплачено <b>'+b.bought+'</b> '+urokiW(b.bought)+'</span><span>Проведено <b>'+b.held+'</b></span><span>Залишок <b style="color:'+(b.left<0?"var(--bad)":b.left<=1?"var(--warn)":"var(--good)")+'">'+b.left+'</b></span>'+(b.any&&b.left<=1?'<span><b style="font-size:14px;color:var(--bad)">'+(b.left<0?"Учень має борг — надішліть рахунок":"Час надіслати рахунок за наступний пакет")+'</b></span>':'')+'</div>';
   var opts='';LESSONS.forEach(function(l){opts+='<option value="'+l.n+'"'+(l.n===nx?' selected':'')+'>'+l.n+' · '+esc(l.title)+'</option>';});
-  h+='<div class="jgrid"><form class="card" id="jlogform"><h3>Записати заняття</h3><div class="jrow"><div class="field"><label for="jl-d">Дата</label><input id="jl-d" type="date" value="'+isoDay()+'"></div><div class="field" style="flex:2"><label for="jl-n">Урок</label><select id="jl-n">'+opts+'<option value="0">Інше заняття (без уроку)</option></select></div></div>'+
+  h+='<div class="acts l" style="margin-top:12px"><button class="btn sm'+(T.jform==="log"?'':' ghost')+'" type="button" data-jform="log" aria-expanded="'+(T.jform==="log")+'">+ Заняття</button><button class="btn sm'+(T.jform==="pay"?'':' ghost')+'" type="button" data-jform="pay" aria-expanded="'+(T.jform==="pay")+'">+ Оплата</button></div>';
+  h+='<div class="jgrid">'+(T.jform==="log"?'<form class="card" id="jlogform"><h3>Записати заняття</h3><div class="jrow"><div class="field"><label for="jl-d">Дата</label><input id="jl-d" type="date" value="'+isoDay()+'"></div><div class="field" style="flex:2"><label for="jl-n">Урок</label><select id="jl-n">'+opts+'<option value="0">Інше заняття (без уроку)</option></select></div></div>'+
     '<div class="field"><label for="jl-note">Коротко: що вийшло, що повторити</label><input id="jl-note" maxlength="300" autocomplete="off"></div>'+
     '<label class="chk"><input type="checkbox" id="jl-open" checked> Відкрити учню цей урок: вправи, Ťahák, Domáca úloha, Precvičovanie</label>'+
-    '<button class="btn sm" type="submit" style="align-self:flex-start">Записати заняття</button></form>';
-  h+='<form class="card" id="jpayform"><h3>Записати оплату</h3><div class="jrow"><div class="field"><label for="jp-d">Дата</label><input id="jp-d" type="date" value="'+isoDay()+'"></div><div class="field"><label for="jp-c">Уроків</label><input id="jp-c" type="number" min="1" max="100" value="'+(lastPay?lastPay.cnt:8)+'"></div><div class="field"><label for="jp-s">Сума, €</label><input id="jp-s" type="number" min="0" step="0.01" value="'+(lastPay?lastPay.sum:"")+'"></div></div>'+
+    '<button class="btn sm" type="submit" style="align-self:flex-start">Записати заняття</button></form>':'');
+  h+=(T.jform==="pay"?'<form class="card" id="jpayform"><h3>Записати оплату</h3><div class="jrow"><div class="field"><label for="jp-d">Дата</label><input id="jp-d" type="date" value="'+isoDay()+'"></div><div class="field"><label for="jp-c">Уроків</label><input id="jp-c" type="number" min="1" max="100" value="'+(lastPay?lastPay.cnt:8)+'"></div><div class="field"><label for="jp-s">Сума, €</label><input id="jp-s" type="number" min="0" step="0.01" value="'+(lastPay?lastPay.sum:"")+'"></div></div>'+
     '<div class="field"><label for="jp-note">Примітка</label><input id="jp-note" maxlength="200" autocomplete="off" placeholder="напр. переказ, пакет «Стандарт»"></div>'+
-    '<button class="btn sm" type="submit" style="align-self:flex-start">Записати оплату</button></form></div>';
+    '<button class="btn sm" type="submit" style="align-self:flex-start">Записати оплату</button></form>':'')+'</div>';
   var all=log.map(function(x){return {k:"log",x:x};}).concat(pay.map(function(x){return {k:"pay",x:x};}));
   all.sort(function(p,q){return p.x.d<q.x.d?1:p.x.d>q.x.d?-1:(p.x.id<q.x.id?1:-1);});
-  if(all.length){var lim=T.jall?all.length:10;h+='<div class="card jlist"><div class="list">';
+  if(all.length){var lim=T.jall?all.length:5;h+='<div class="card jlist"><div class="list">';
     all.slice(0,lim).forEach(function(e){var x=e.x;
       h+='<div class="li"><span class="jdate">'+esc(fmtDay(x.d))+'</span><div class="t">'+(e.k==="log"?'<b>'+(x.n?'Урок '+x.n+' · '+esc((LESSONS[x.n-1]||{}).title||""):'Заняття')+'</b>':'<b style="color:var(--good)">Оплата: '+x.cnt+' '+urokiW(x.cnt)+(x.sum?' · '+fnum(x.sum)+' €':'')+'</b>')+(x.note?'<span class="muted" style="font-size:13px">'+esc(x.note)+'</span>':'')+'</div>'+
         '<button class="btn ghost sm" type="button" data-jdel="'+e.k+':'+esc(x.id)+'" aria-label="Видалити запис">✕</button></div>';});
-    h+='</div>'+(all.length>10?'<button class="btn ghost sm" type="button" data-jall style="margin:10px 16px">'+(T.jall?"Показати менше":"Показати всі ("+all.length+")")+'</button>':'')+'</div>';}
+    h+='</div>'+(all.length>5?'<button class="btn ghost sm" type="button" data-jall style="margin:10px 16px">'+(T.jall?"Показати менше":"Показати всі ("+all.length+")")+'</button>':'')+'</div>';}
   else h+='<p class="muted" style="font-size:13px;margin-top:8px">Журнал ще порожній. Почніть з оплати пакета або першого заняття.</p>';
   return h+'</section>';
 }
-function saveJournal(a,log,pay,okMsg){var pl=a.log,pp=a.pay;a.log=log;a.pay=pay;T.msg="";render();
+function saveJournal(a,log,pay,okMsg){var pl=a.log,pp=a.pay;a.log=log;a.pay=pay;T.msg="";T.jform=null;render();
   return API.saveJournal(a,log,pay).then(function(){T.msgErr=false;T.msg=okMsg;render();}).catch(function(e){a.log=pl;a.pay=pp;tfail(e,"Не вдалося зберегти журнал. Спробуйте ще раз.");});}
 function addLesson(a,f){var d=f.querySelector("#jl-d").value,n=+f.querySelector("#jl-n").value||0,note=f.querySelector("#jl-note").value.trim(),op=f.querySelector("#jl-open").checked;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){T.msgErr=true;T.msg="Вкажіть дату заняття.";return render();}
@@ -2926,6 +2956,7 @@ app.addEventListener("click",function(e){
   if(b.hasAttribute("data-tostudent")){S.loginErr="";S.lgLogin="";if(location.pathname.replace(/\/+$/,"")==="/lektor"){location.href="/";return;}try{history.replaceState(null,"",location.pathname+location.search);}catch(e){location.hash="";}return render();}
   if(b.hasAttribute("data-guest"))return startGuest();
   if(b.hasAttribute("data-terms"))return openTerms(b);
+  if(b.hasAttribute("data-mexp")){var mx=+b.getAttribute("data-mexp");S.mexp=S.mexp||{};S.mexp[mx]=!S.mexp[mx];return render();}
   if(b.hasAttribute("data-start"))return start(b.getAttribute("data-start"));
   if(b.hasAttribute("data-lesson"))return go("lesson",{lesson:+b.getAttribute("data-lesson")});
   if(b.hasAttribute("data-home"))return go("home");
@@ -2983,6 +3014,8 @@ app.addEventListener("click",function(e){
   if(b.hasAttribute("data-mtog")&&a)return toggleMat(a,b.getAttribute("data-mtog"));
   if(b.hasAttribute("data-jdel")&&a)return delJournal(a,b.getAttribute("data-jdel"));
   if(b.hasAttribute("data-jall")){T.jall=!T.jall;return render();}
+  if(b.hasAttribute("data-stab")){T.stab=b.getAttribute("data-stab");T.msg="";return render();}
+  if(b.hasAttribute("data-jform")){var jf=b.getAttribute("data-jform");T.jform=T.jform===jf?null:jf;return render();}
   if(b.hasAttribute("data-tatt")){var tk=b.getAttribute("data-tatt"),cut=tk.lastIndexOf("|");T.tatt=T.tatt||{};T.tatt[tk.slice(0,cut)]=+tk.slice(cut+1);return render();}
   if(b.hasAttribute("data-toggle")&&a)return toggleLesson(a,keyOf(b.getAttribute("data-toggle")));
   if(b.hasAttribute("data-reset")&&a)return resetPass(a);
