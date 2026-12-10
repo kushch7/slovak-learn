@@ -326,6 +326,22 @@ details>summary{cursor:pointer;min-height:28px}
 .modh.off{background:var(--soft);color:var(--ink)}.modh.off b{color:var(--muted)}.modh.off .mhide{border-color:var(--blue);color:var(--blue)}
 .modh .pill{font-size:11px}
 .lrow.hidm{opacity:.55}
+
+/* ===== Kurz Prijímačky · štýl «Testový hárok» ===== */
+.blk{font-style:normal;flex:none;width:28px;height:28px;display:inline-grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:15px;line-height:1}
+.modh.pj{background-color:var(--hdr);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:14px 14px}
+button.modh.modc.pj{background-image:none;border-left:5px solid var(--accent)}
+.card.pj{border-top:4px solid var(--accent)}
+.card.pj .num{border-radius:50%;background:var(--surface);color:var(--blue);border:2.5px solid var(--blue)}
+.card.pj.locked{border-top-style:dashed}.card.pj.locked .num{border-color:var(--line);color:var(--muted)}
+.side-m.pj .side-mh .blk{width:22px;height:22px;font-size:12px}
+.side-m.pj .side-l .sn{border-radius:50%;background:var(--surface);color:var(--blue);border:2px solid var(--blue)}
+.side-m.pj .side-l.on .sn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.lvt.pj{border-style:dashed;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:12px 12px;background-color:var(--surface)}
+.lvt.pj b::after{content:" Ⓐ Ⓑ Ⓒ Ⓓ";font-size:13px;letter-spacing:2px;color:var(--blue);font-weight:700}
+.lvt.pj.on{border-style:solid;background-color:var(--hdr);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px)}
+.lvt.pj.on b::after{color:var(--accent)}
+.sec-h.pj .eyebrow{display:inline-flex;align-items:center;gap:8px}.sec-h.pj .blk{width:22px;height:22px;font-size:12px}
 .crs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .crs .mtog{font-size:14px;padding:8px 12px}
 </style>
@@ -2040,6 +2056,9 @@ function courseOfLesson(n){var l=LBY(n);return l?courseOfMod(l.mod):"main";}
 function accCourses(a){return (a&&Array.isArray(a.courses)&&a.courses.length)?a.courses:["main"];}
 function courseTitle(id){var c=COURSES.find(function(x){return x.id===id;});return c?c.title:id;}
 function modName(x){return x.label||("Modul "+x.n);}
+/* оформлення курсу Prijímačky («Testový hárok»): клас pj + жовтий квадрат з літерою блоку */
+function pjc(m){return courseOfMod(m)==="prij"?" pj":"";}
+function blk(x){return x.course==="prij"&&x.label?'<i class="blk" aria-hidden="true">'+esc(x.label.slice(-1))+'</i>':"";}
 function modHead(x){return (x.level?lvName(x.level)+" · ":"")+modName(x);}
 function modOf(m){return MODULES.find(function(x){return x.n===m;})||{n:m,level:"",title:"Modul "+m,ua:""};}
 function modLabel(m){var x=modOf(m);return modHead(x)+" · "+x.title;}
@@ -2053,16 +2072,16 @@ function modSummaryRow(m){var x=modOf(m),ls=modLessons(m),op=ls.filter(function(
   op.forEach(function(l){tot+=l.sets.length;dn+=lessonDone(l);});
   var bits=[op.length+' z '+ls.length+' lekcií',(tot?Math.round(dn/tot*100):0)+' % cvičení hotovo'];
   testsOf(m).forEach(function(t){var rec=(S.data.tests||{})[t.id];if(rec&&rec.att&&rec.att.length)bits.push(t.title.split(" · ")[0]+' ✓');});
-  return '<button type="button" class="modh modc" data-mexp="'+m+'" aria-expanded="false"><b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+'</span><span class="modsum">'+esc(bits.join(" · "))+'</span><span class="modtog">Ukázať ▾</span></button>';}
+  return '<button type="button" class="modh modc'+pjc(m)+'" data-mexp="'+m+'" aria-expanded="false">'+blk(x)+'<b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+'</span><span class="modsum">'+esc(bits.join(" · "))+'</span><span class="modtog">Ukázať ▾</span></button>';}
 function modRowStudent(m,canHide){var x=modOf(m),nm=activeMist(m).length,canMix=buildMix(m).length>0,r=S.data.results["mix-"+m],b="";
   if(canMix)b+='<button class="modbtn" type="button" data-start="mix-'+m+'">∑ Opakovanie'+(r?' · '+r.best+' %':'')+'</button>';
   if(nm)b+='<button class="modbtn warnb" type="button" data-start="chyby-'+m+'">! Moje chyby · '+nm+'</button>';
   if(canHide)b+='<button class="modbtn" type="button" data-mexp="'+m+'" aria-expanded="true">Skryť ▴</button>';
-  return '<div class="modh"><b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+(x.ua?' · '+esc(x.ua):'')+'</span>'+(b?'<span class="modacts">'+b+'</span>':'')+'</div>';}
+  return '<div class="modh'+pjc(m)+'">'+blk(x)+'<b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+(x.ua?' · '+esc(x.ua):'')+'</span>'+(b?'<span class="modacts">'+b+'</span>':'')+'</div>';}
 function hidM(m){if(S.session&&S.session.role==="guest")return m!==LBY(DEMO_LESSONS[0]).mod;if(S.session&&S.session.role==="student"&&(S.courses||["main"]).indexOf(courseOfMod(m))<0)return true;return !!(S.session&&S.session.role==="student"&&S.hide&&S.hide.indexOf(m)>=0);}
 function modOfKey(k){if(typeof k==="number")return (LBY(k)||{}).mod;var m=/^t(\d+)$/.exec(k);return m?+m[1]:null;}
-function modRowT(a,m){var x=modOf(m),off=(a.hide||[]).indexOf(m)>=0;return '<div class="modh'+(off?' off':'')+'"><b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+(x.ua?' · '+esc(x.ua):'')+'</span>'+(off?'<span class="pill warn">ПРИХОВАНО ВІД УЧНЯ</span>':'')+'<button class="mhide" type="button" data-hidemod="'+m+'" aria-pressed="'+off+'">'+(off?'Показати учню':'Сховати від учня')+'</button></div>';}
-function modRow(m){var x=modOf(m);return '<div class="modh"><b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+(x.ua?' · '+esc(x.ua):'')+'</span></div>';}
+function modRowT(a,m){var x=modOf(m),off=(a.hide||[]).indexOf(m)>=0;return '<div class="modh'+(off?' off':'')+pjc(m)+'">'+blk(x)+'<b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+(x.ua?' · '+esc(x.ua):'')+'</span>'+(off?'<span class="pill warn">ПРИХОВАНО ВІД УЧНЯ</span>':'')+'<button class="mhide" type="button" data-hidemod="'+m+'" aria-pressed="'+off+'">'+(off?'Показати учню':'Сховати від учня')+'</button></div>';}
+function modRow(m){var x=modOf(m);return '<div class="modh'+pjc(m)+'">'+blk(x)+'<b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+(x.ua?' · '+esc(x.ua):'')+'</span></div>';}
 function byModule(fn){var out="",cur=null;LESSONS.forEach(function(l){if(l.mod!==cur){cur=l.mod;out+=fn(null,cur);}out+=fn(l,cur);});return out;}
 LESSONS.forEach(function(l){l.vocab=[];l.sets=l.sets.filter(function(s){if(s.type==="vocab"){l.vocab=l.vocab.concat(s.items);return false;}return true;});});
 var TESTS=[];LESSONS.forEach(function(l){l.review=/^Opakovanie/.test(l.title);l.sets=l.sets.filter(function(s){if(s.type==="test"){s.lesson=l.n;s.mod=l.mod;s.gate=s.gate||"t"+l.mod;s.title=s.ttl||("Test "+l.mod+" · Modul "+l.mod);s.short=s.short||("Test "+l.mod);TESTS.push(s);return false;}return true;});});
@@ -2075,7 +2094,7 @@ function lvOfMod(m){return modOf(m).level||"A1";}
 function lvOfLesson(n){var l=LBY(n);return l?lvOfMod(l.mod):"A1";}
 function levelsOf(mods){var o=[];MODULES.forEach(function(md){if(mods.indexOf(md.n)>=0&&o.indexOf(md.level)<0)o.push(md.level);});return o;}
 function lvTabs(ctx,cur,levels,info){if(levels.length<2)return "";var h='<div class="lvtabs" role="tablist" aria-label="Рівень">';
-  levels.forEach(function(lv){var on=lv===cur;h+='<button type="button" role="tab" class="lvt'+(on?' on':'')+'" aria-selected="'+on+'" data-lvl="'+lv+'" data-lvctx="'+ctx+'"><b>'+esc(lvName(lv))+'</b><span>'+esc(info(lv))+'</span></button>';});
+  levels.forEach(function(lv){var on=lv===cur;h+='<button type="button" role="tab" class="lvt'+(on?' on':'')+(lv==="PRIJ"?' pj':'')+'" aria-selected="'+on+'" data-lvl="'+lv+'" data-lvctx="'+ctx+'"><b>'+esc(lvName(lv))+'</b><span>'+esc(info(lv))+'</span></button>';});
   return h+'</div>';}
 function stuMods(){var o=[];LESSONS.forEach(function(l){if(!hidM(l.mod)&&o.indexOf(l.mod)<0)o.push(l.mod);});return o;}
 function stuLevel(){var lv=levelsOf(stuMods());if(!lv.length)return "A1";
@@ -2362,9 +2381,9 @@ function nextSet(){var open=openSets().filter(function(id){return SETS[id].type!
   var weak=open.filter(function(id){return res[id]&&res[id].best<80;}).sort(function(x,y){return res[x].best-res[y].best;});
   if(fresh.length)return {id:fresh[0],why:"Нова вправа"};if(weak.length)return {id:weak[0],why:"Варто повторити: "+res[weak[0]].best+" %"};return null;}
 function lessonCard(l){var rv=l.review?'<span class="pill revp">OPAKOVANIE</span>':'';
-  if(!isOpen(l.n))return '<div class="card locked'+(l.review?' review':'')+'" aria-label="'+(l.n>100?'Prijímačky · ':'')+'Lekcia '+dn(l.n)+' — zamknutá"><div class="row"><span class="num">'+dn(l.n)+'</span>'+rv+'<span class="pill type">'+ICON_LOCK+' ZAMKNUTÉ</span></div><h3>'+esc(l.title)+'</h3>'+(isGuest()?'<span class="muted">У повному курсі</span>':'')+'</div>';
+  if(!isOpen(l.n))return '<div class="card locked'+(l.review?' review':'')+pjc(l.mod)+'" aria-label="'+(l.n>100?'Prijímačky · ':'')+'Lekcia '+dn(l.n)+' — zamknutá"><div class="row"><span class="num">'+dn(l.n)+'</span>'+rv+'<span class="pill type">'+ICON_LOCK+' ZAMKNUTÉ</span></div><h3>'+esc(l.title)+'</h3>'+(isGuest()?'<span class="muted">У повному курсі</span>':'')+'</div>';
   var d=lessonDone(l),pct=Math.round(d/l.sets.length*100);
-  return '<button class="card'+(l.review?' review':'')+'" type="button" data-lesson="'+l.n+'"><div class="row"><span class="num">'+dn(l.n)+'</span>'+rv+'<span class="muted">'+d+' / '+l.sets.length+' hotovo</span></div><h3>'+esc(l.title)+'</h3><div class="prog" aria-label="Pokrok '+pct+' %"><i style="width:'+pct+'%"></i></div></button>';}
+  return '<button class="card'+(l.review?' review':'')+pjc(l.mod)+'" type="button" data-lesson="'+l.n+'"><div class="row"><span class="num">'+dn(l.n)+'</span>'+rv+'<span class="muted">'+d+' / '+l.sets.length+' hotovo</span></div><h3>'+esc(l.title)+'</h3><div class="prog" aria-label="Pokrok '+pct+' %"><i style="width:'+pct+'%"></i></div></button>';}
 var TDEF={tries:1,min:0};
 function tcfgFor(cfg,gate){var c=(cfg||{})[gate]||{};return {tries:c.tries!=null?+c.tries:TDEF.tries,min:+c.min||0};}
 function myTcfg(gate){if(!S.session||S.session.role!=="student")return {tries:0,min:0};return tcfgFor(S.tcfg,gate);}
@@ -2407,7 +2426,7 @@ function sideStats(){var open=openSets().filter(function(id){return SETS[id].typ
 function sideNav(){var cur=S.view==="lesson"?S.lesson:null,lvl=stuLevel();if(!S.sideExp)S.sideExp=defaultExp();if(cur&&S.sideCur!==cur){S.sideExp[LBY(cur).mod]=true;S.sideCur=cur;}
   var o=sideStats()+'<nav class="side" aria-label="Moduly a lekcie"><details class="side-d"'+(window.innerWidth>900||S.sideOpen?' open':'')+'><summary>Moduly a lekcie</summary><div class="side-b">'+lvTabs("s",lvl,levelsOf(stuMods()),stuLvInfo);
   MODULES.forEach(function(md){var ls=LESSONS.filter(function(l){return l.mod===md.n;});if(!ls.length||hidM(md.n)||md.level!==lvl)return;var ex=!!S.sideExp[md.n],opened=ls.filter(function(l){return isOpen(l.n);}).length;
-    o+='<div class="side-m'+(ex?' ex':'')+'"><button type="button" class="side-mh" data-modx="'+md.n+'" aria-expanded="'+ex+'"><span class="chev" aria-hidden="true">'+(ex?'▾':'▸')+'</span><span class="mt"><b>'+esc(modHead(md))+'</b><span>'+esc(md.title)+'</span></span><span class="mc">'+opened+'/'+ls.length+'</span></button>';
+    o+='<div class="side-m'+(ex?' ex':'')+pjc(md.n)+'"><button type="button" class="side-mh" data-modx="'+md.n+'" aria-expanded="'+ex+'"><span class="chev" aria-hidden="true">'+(ex?'▾':'▸')+'</span>'+blk(md)+'<span class="mt"><b>'+esc(modHead(md))+'</b><span>'+esc(md.title)+'</span></span><span class="mc">'+opened+'/'+ls.length+'</span></button>';
     if(ex){o+='<ul>';
       ls.forEach(function(l){var open=isOpen(l.n);o+='<li>'+(open?'<button type="button" class="side-l'+(cur===l.n?' on':'')+(l.review?' rv':'')+'" data-lesson="'+l.n+'"'+(cur===l.n?' aria-current="page"':'')+'><span class="sn">'+dn(l.n)+'</span>'+esc(l.title)+'</button>':'<span class="side-l off'+(l.review?' rv':'')+'"><span class="sn">'+dn(l.n)+'</span>'+esc(l.title)+ICON_LOCK+'</span>')+'</li>';});
       if(!isGuest())testsOf(md.n).forEach(function(t){var open=setOpenFor(S.unlocked,t);o+='<li>'+(open?'<button type="button" class="side-l tt" data-start="'+t.id+'"><span class="sn">T</span>'+esc(t.short)+'</button>':'<span class="side-l off tt"><span class="sn">T</span>'+esc(t.short)+ICON_LOCK+'</span>')+'</li>';});
@@ -2484,7 +2503,7 @@ function viewLesson(){
   var l=LBY(S.lesson);if(!l||hidM(l.mod))return viewHome();
   var h='<button class="back" type="button" data-home>← Všetky lekcie</button>';
   if(!isOpen(l.n))return h+'<div class="card empty">Цей урок ще закритий. Його відкриє лектор після заняття.</div>';
-  h+='<div class="sec-h"><div><span class="eyebrow">'+(l.n>100?'Prijímačky · ':'')+'Lekcia '+dn(l.n)+'</span><h2 class="h2">'+esc(l.title)+'</h2></div><span class="muted">'+lessonDone(l)+' / '+l.sets.length+' hotovo</span></div>';
+  h+='<div class="sec-h'+pjc(l.mod)+'"><div><span class="eyebrow">'+blk(modOf(l.mod))+(l.n>100?'Prijímačky · ':'')+'Lekcia '+dn(l.n)+'</span><h2 class="h2">'+esc(l.title)+'</h2></div><span class="muted">'+lessonDone(l)+' / '+l.sets.length+' hotovo</span></div>';
   h+=studentMat(l.n);var lt=TESTS.filter(function(t){return t.lesson===l.n;});if(lt.length)h+='<div class="grid">'+lt.map(testCard).join('')+'</div>';h+='<section class="sec"><h3 class="h3">Online cvičenia · онлайн-вправи</h3><div class="list">';
   l.sets.forEach(function(s){var r=S.data.results[s.id];var n=s.items?s.items.length:s.pairs.length;
     h+='<div class="li"><div class="t"><b>'+esc(s.title)+'</b><span class="muted">'+esc(s.ua)+' · '+n+' '+(s.type==="match"?"пар":"завдань")+(r?' · спроб: '+r.tries:'')+'</span></div><span class="pill type">'+TYPE_LABEL[s.type]+'</span>'+setStatus(s.id)+'<button class="btn sm" type="button" data-start="'+s.id+'">'+(r?"Znova":"Začať")+'</button></div>';});
