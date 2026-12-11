@@ -2086,6 +2086,68 @@ var LESSONS=[
   {q:"Urči kategórie tvaru „kúpili by ste“.",opts:["2. os., mn. č., podmieňovací sp.","2. os., j. č., oznamovací sp.","3. os., mn. č., podmieňovací sp.","1. os., mn. č., rozkazovací sp."],a:"2. os., mn. č., podmieňovací sp.",why:"vy by ste kúpili"},
   {q:"V ktorej vete je trpný rod?",opts:["Test bol napísaný.","Študent napísal test.","Študenti píšu test.","Napíš test!"],a:"Test bol napísaný.",why:"bol napísaný → trpný rod"},
   {q:"Ktoré tvrdenie je pravdivé?",opts:["Neurčitok nemá osobu ani čas.","Čas určujeme aj v rozkazovacom spôsobe.","Dokonavé slovesá majú prítomný čas.","Slovenčina má 7 pádov v bežnom použití."],a:"Neurčitok nemá osobu ani čas.",why:"písať, robiť — bez osoby a času"}]}]}
+,
+{n:103,mod:22,title:"Podstatné mená: mužský rod",sets:[
+ {id:"p3-terminy",type:"vocab",title:"Termíny",ua:"Картки: знаю / ще ні",items:[
+  {sk:"vzor",g:"ten",ua:"зразок відмінювання",ex:"Stôl sa skloňuje podľa vzoru dub."},
+  {sk:"skloňovanie",g:"to",ua:"відмінювання",ex:"skloňovanie podstatných mien"},
+  {sk:"koncovka",g:"tá",ua:"закінчення",ex:"koncovka -ovia"},
+  {sk:"kmeň",g:"ten",ua:"основа слова",ex:"kmeň slova chlap-"},
+  {sk:"životné",g:"",ua:"назви істот",ex:"študent, pes"},
+  {sk:"neživotné",g:"",ua:"назви неістот",ex:"stôl, kľúč"},
+  {sk:"mäkká spoluhláska",g:"tá",ua:"м'який приголосний",ex:"č, š, ž, j, ľ…"},
+  {sk:"tvrdá spoluhláska",g:"tá",ua:"твердий приголосний",ex:"d, t, n, l, k, h…"},
+  {sk:"striedanie hlások",g:"to",ua:"чергування звуків",ex:"Slovák → Slováci"},
+  {sk:"vypadávanie",g:"to",ua:"випадання голосного",ex:"otec → otca"}]},
+ {id:"p3-vzor",type:"choice",title:"Podľa akého vzoru?",ua:"Виберіть зразок відмінювання",items:[
+  {q:"učiteľ",opts:["chlap","hrdina","dub","stroj"],a:"chlap",why:"životné, končí na spoluhlásku → chlap"},
+  {q:"kolega",opts:["chlap","hrdina","dub","stroj"],a:"hrdina",why:"životné, končí na -a → hrdina"},
+  {q:"počítač",opts:["chlap","hrdina","dub","stroj"],a:"stroj",why:"neživotné, mäkká č → stroj"},
+  {q:"stôl",opts:["chlap","hrdina","dub","stroj"],a:"dub",why:"neživotné, l → dub"},
+  {q:"sudca",opts:["chlap","hrdina","dub","stroj"],a:"hrdina",why:"životné, -a → hrdina"},
+  {q:"kľúč",opts:["chlap","hrdina","dub","stroj"],a:"stroj",why:"neživotné, č → stroj"},
+  {q:"Slovák",opts:["chlap","hrdina","dub","stroj"],a:"chlap",why:"životné → chlap"},
+  {q:"vlak",opts:["chlap","hrdina","dub","stroj"],a:"dub",why:"neživotné, k → dub"},
+  {q:"mesiac",opts:["chlap","hrdina","dub","stroj"],a:"stroj",why:"neživotné, c → stroj"},
+  {q:"turista",opts:["chlap","hrdina","dub","stroj"],a:"hrdina",why:"životné, -a → hrdina"}]},
+ {id:"p3-npl",type:"choice",title:"1. pád množného čísla",ua:"Виберіть правильну форму множини",items:[
+  {q:"študent → ___",opts:["študenti","študentovia","študentia"],a:"študenti",why:"-i"},
+  {q:"Slovák → ___",opts:["Slováki","Slováci","Slovákovia"],a:"Slováci",why:"k → c: Slováci"},
+  {q:"učiteľ → ___",opts:["učiteli","učitelia","učiteľovia"],a:"učitelia",why:"-teľ → -telia"},
+  {q:"syn → ___",opts:["syni","synovia","synia"],a:"synovia",why:"synovia"},
+  {q:"Čech → ___",opts:["Česi","Čechi","Čechovia"],a:"Česi",why:"ch → s: Česi"},
+  {q:"brat → ___",opts:["brati","bratovia","bratia"],a:"bratia",why:"bratia"},
+  {q:"kolega → ___",opts:["kolegi","kolegovia","kolegia"],a:"kolegovia",why:"vzor hrdina → -ovia"},
+  {q:"občan → ___",opts:["občani","občania","občanovia"],a:"občania",why:"-an → -ania"}]},
+ {id:"p3-odd",type:"odd",title:"Čo sem nepatrí?",ua:"Знайдіть зайве слово",items:[
+  {opts:["študent","lekár","stôl","sused"],a:"stôl",why:"stôl je neživotné, ostatné sú životné"},
+  {opts:["kľúč","nôž","počítač","dom"],a:"dom",why:"dom — vzor dub, ostatné stroj"},
+  {opts:["kolega","sudca","turista","učiteľ"],a:"učiteľ",why:"učiteľ — vzor chlap, ostatné hrdina"},
+  {opts:["Slováci","Česi","študenti","synovia"],a:"synovia",why:"synovia má -ovia, ostatné -i"},
+  {opts:["stola","jazyka","chleba","domu"],a:"domu",why:"domu má -u, ostatné -a"},
+  {opts:["učitelia","bratia","susedia","hrdinovia"],a:"hrdinovia",why:"hrdinovia má -ovia, ostatné -ia"}]},
+ {id:"p3-tvar",type:"type",title:"Doplň tvar",ua:"Напишіть слово в дужках у правильній формі",items:[
+  {q:"Bez (brat) nepôjdem.",hint:"bez koho?",a:["brata"],why:"2. pád, chlap"},
+  {q:"Píšem list (učiteľ).",hint:"komu?",a:["učiteľovi"],why:"3. pád, chlap"},
+  {q:"Hovorím o (počítač).",hint:"o čom?",a:["počítači"],why:"6. pád, stroj → -i"},
+  {q:"V triede sú noví (študent).",hint:"mn. č.",a:["študenti"],why:"1. pád mn. č."},
+  {q:"Vidím dvoch (Slovák).",hint:"koho?",a:["Slovákov","slovákov"],why:"4. pád mn. č. životných = 2. pád"},
+  {q:"Idem s (kolega).",hint:"s kým?",a:["kolegom"],why:"7. pád, hrdina"},
+  {q:"Na stole sú dva (kľúč).",hint:"mn. č.",a:["kľúče"],why:"1. pád mn. č., stroj"},
+  {q:"Rozprávali sme sa o (jazyk).",hint:"o čom?",a:["jazyku"],why:"6. pád po k → -u"}]},
+ {id:"p3-a",type:"choice",title:"4. pád: koho? čo?",ua:"Знахідний відмінок: виберіть правильну форму",items:[
+  {q:"Vidím (brat).",opts:["brata","brat","bratovi"],a:"brata",why:"životné: 4. = 2. pád"},
+  {q:"Vidím (strom).",opts:["stroma","strom","stromu"],a:"strom",why:"neživotné: 4. = 1. pád"},
+  {q:"Poznám (učitelia).",opts:["učitelia","učiteľov","učiteľmi"],a:"učiteľov",why:"životné mn. č.: 4. = 2. pád"},
+  {q:"Kúpil som nové (počítače).",opts:["počítačov","počítače","počítačmi"],a:"počítače",why:"neživotné mn. č.: 4. = 1. pád"},
+  {q:"Vidím (psy).",opts:["psov","psy","psami"],a:"psy",why:"zvieratá v mn. č. ako neživotné"},
+  {q:"Čakám na (kolega).",opts:["kolega","kolegu","kolegovi"],a:"kolegu",why:"hrdina: 4. pád -u"}]},
+ {id:"p3-test",type:"choice",title:"Úlohy ako na skúške",ua:"Тестові завдання: одна правильна відповідь",items:[
+  {q:"Podľa akého vzoru sa skloňuje „sudca“?",opts:["hrdina","chlap","dub","stroj"],a:"hrdina",why:"životné na -a"},
+  {q:"„V triede sú …“",opts:["študenti","študentovia","študentmi","študentov"],a:"študenti",why:"1. pád mn. č."},
+  {q:"„Vidím …“ — 4. pád mn. č. od „učiteľ“:",opts:["učiteľov","učitelia","učiteľmi","učiteľom"],a:"učiteľov",why:"životné: 4. = 2. pád"},
+  {q:"Kde sú len slová vzoru stroj?",opts:["kľúč, nôž, počítač","stôl, dom, strom","kľúč, dom, nôž","hrdina, stroj, učiteľ"],a:"kľúč, nôž, počítač",why:"neživotné na mäkkú spoluhlásku"},
+  {q:"„Rozprávame sa o …“",opts:["jazyku","jazyke","jazyka","jazykom"],a:"jazyku",why:"6. pád po k → -u"}]}]}
 ];
 var TYPE_LABEL={chyby:"Chyby",choice:"Výber",type:"Písanie",match:"Spájanie",order:"Poradie slov",listen:"Počúvanie",cards:"Kartičky",odd:"Čo nepatrí?",error:"Nájdi chybu",mixed:"Mix",test:"Test"};
 var MODULES=[{n:1,level:"A1",title:"Prvé kroky",ua:"Перші кроки"},{n:2,level:"A1",title:"V meste",ua:"У місті"},{n:3,level:"A1",title:"Domov",ua:"Дім"},{n:4,level:"A1",title:"Úrady a služby",ua:"Установи й послуги"},{n:5,level:"A1",title:"Práca a voľný čas",ua:"Робота й дозвілля"},{n:6,level:"A2",title:"Môj príbeh",ua:"Моя історія"},{n:7,level:"A2",title:"Ľudia okolo mňa",ua:"Люди навколо мене"},{n:21,level:"PRIJ",course:"prij",label:"Blok A",title:"Jazyková teória",ua:"Мовна теорія"},{n:22,level:"PRIJ",course:"prij",label:"Blok B",title:"Ohybné slovné druhy",ua:"Змінні частини мови"},{n:23,level:"PRIJ",course:"prij",label:"Blok C",title:"Pravopis",ua:"Правопис"},{n:24,level:"PRIJ",course:"prij",label:"Blok D",title:"Veta a súvetie",ua:"Речення"},{n:25,level:"PRIJ",course:"prij",label:"Blok E",title:"Čítanie a písanie",ua:"Читання й письмо"},{n:26,level:"PRIJ",course:"prij",label:"Blok F",title:"Skúška nanečisto",ua:"Пробні тести"}];
@@ -2774,7 +2836,7 @@ var CL="https://claude.ai/artifact/";
 /* Матеріали: PDF видає захищений сервер (/api/file) — учень отримує лише шпаргалку й ДЗ відкритих уроків, лектор — усе */
 var MATERIALS={};[1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,30,31,32,33,34,35,37,38,39,40,41].forEach(function(n){MATERIALS[n]={deck:"l"+n+"-prezentacia",cheat:"l"+n+"-tahak",hw:"l"+n+"-domaca-uloha"};});MATERIALS[6]={deck:"l6-prezentacia"};MATERIALS[12]={deck:"l12-prezentacia"};MATERIALS[18]={deck:"l18-prezentacia"};MATERIALS[24]={deck:"l24-prezentacia"};MATERIALS[29]={deck:"l29-prezentacia"};MATERIALS[36]={deck:"l36-prezentacia"};MATERIALS[42]={deck:"l42-prezentacia"};for(var _n=1;_n<=42;_n++)MATERIALS[_n].ex="l"+_n+"-precvicovanie";
 /* Prijímačky: файли l101-*, l102-* … (внутрішній номер уроку) */
-[101,102].forEach(function(n){MATERIALS[n]={deck:"l"+n+"-prezentacia",cheat:"l"+n+"-tahak",hw:"l"+n+"-domaca-uloha",ex:"l"+n+"-precvicovanie"};});
+[101,102,103].forEach(function(n){MATERIALS[n]={deck:"l"+n+"-prezentacia",cheat:"l"+n+"-tahak",hw:"l"+n+"-domaca-uloha",ex:"l"+n+"-precvicovanie"};});
 var TEST_MAT={t1:{test:"test1",key:"test1-kluc",label:"Test 1"},t2:{test:"test2",key:"test2-kluc",label:"Test 2"},t3:{test:"test3",key:"test3-kluc",label:"Test 3"},t4:{test:"test4",key:"test4-kluc",label:"Test 4"},t5:{test:"test5",key:"test5-kluc",label:"Test 5"},t6:{test:"test6",key:"test6-kluc",label:"Test 6"},t7:{test:"test7",key:"test7-kluc",label:"Test 7"},ta1:{test:"test-a1",key:"test-a1-kluc",label:"Záverečný test A1"}};
 var DECK_GD={"1":"1Nvjqbqbw3gKn0ED9GN69juoSQKbULq2c","2":"1-YjPOJgrfF-Q6HCNfA23gd-JbwEETk8Y","3":"1_WKOXAuoonRLEW6OARO9oAJYAfp2-pFt","4":"13S4EaYPRAi-HkdDorNxSBSj18AtWUFfR","5":"1afNXHRjIxSis70CfuLn5Q7OftbqEe2A8","6":"1ldBz_a0ef463oWeuIWoM_4Cnm-7UA1m5","7":"110ap7U3sqOBl5O7LFk106MmYALVrQwu_","8":"12dlWkQ9odkdAWCbqQXpg6pKtU1Wage8q","9":"17sXzHcZTnl5jhME0qJbsek6UEuZ8WWom","10":"1qHUrjITUP3nWFj6tb0cFQycZqxcqAZ8u","11":"1YdWAeEs1lzAtDEo4w_wzd-i-hDkoL5US","12":"1Gl8nrjqc0gumd2C55ohG7vUztZ8hGsBf","13":"1snTMob2vbJby9sXk1dvhv1Cs3h5el-eG","14":"1vzms-7w3a-mV7_y9-EmP3tDbJpQhZH1i","15":"1XfRSw6jBfrCg-0hYNAlb8DXis_WiQf0w","16":"1-v2h7nq_RBBtRHBNy4NVR6AOkSJRSnID","17":"15Cor9zbXZIgo_P648_FLdXbR91jR_bys","18":"1FnAsZ3zukpMxZiHNBRmEymbFx5y6EFZ1","19":"1N6sKFPuyOwgoby_2JxUMbqC7UoPJBJs2","20":"1xKUlgrSGvf78ze3lNtFZqY6am_xdqg4U","21":"1zmx-GiLoduOvZeMo8V0_UBitDG6PaRuP","22":"14498XPCln75qUv9avD2ZT6-kkk2qctSb","23":"12UI34K8W9QG3qaZ43aaXtZ1tCxTunVRC","24":"1h-2gh3X4r20OGtDGuqfw8l9OB358OdnK","25":"1BLBlogbW_NAY-Bh8QJvGApCSXHLlDmBY","26":"1q_4MVQph9w2UEJGP2bRqupjLQbQKSFXO","27":"1UVgkbK8XjuaEYH1Tmi-XhS7U_fqsVT6F","28":"13e-W-vGIk7atFpDsHOevJXgdQFzuRj6i","29":"1Z8mYZbUvU-E47OFauZNp92LeGMvtczeK","30":"15qX0qqHEly_xC8Qa0UUFL-7rnhfTyfEa"};var DECK_ART={"31":"8fq9n7PsqC91sAnmRbafJL","32":"DjbgFtGvRB3s6CgbrnBREE","33":"CFGy7L1EXcNArZw9PPUa3b","34":"PkrXg6gpPa17hvwKT5ajG3","35":"9GFa5zu9gdyCsJNZzAVreB","36":"FuDruoqe4HTKHa8M2miz4S","37":"RnkVS9JPw1arvzHEbJh95u","38":"C8jYsgqoTaHB9NZc9oLMLF","39":"Ff3YHwsAAnDHG2TpbELyFs","40":"T1CEi2XxkyCLCaHN3X1Ur4","41":"U8yUS3UzPXxDxjYt6VdVru","42":"MXESK8tKu93mrRhHCphYxm"};
 function deckHref(n){var id=DECK_GD[n];if(id)return "https://docs.google.com/presentation/d/"+id+"/edit?rtpof=true&sd=true";var ar=DECK_ART[n];return ar?"https://claude.ai/artifact/"+ar:"";}
@@ -3040,9 +3102,12 @@ function toggleCourse(a,id){var prev=accCourses(a).slice(),on=prev.indexOf(id)>=
   API.setCourses(a,next).then(function(){return addFirst?API.setUnlocked(a,nu):null;}).then(function(){T.msgErr=false;T.msg="Курс «"+courseTitle(id)+"» "+(on?"вимкнено: учень його не бачить, прогрес і доступи збережено.":"увімкнено"+(addFirst?": відкрито урок 1 курсу.":"."));render();})
     .catch(function(e){a.courses=prev;a.unlocked=pu;tfail(e,"Не вдалося змінити курси учня.");});}
 function toggleLesson(a,n){
-  var next=a.unlocked.indexOf(n)>=0?a.unlocked.filter(function(x){return x!==n;}):a.unlocked.concat([n]);next=sortKeys(next);
-  var prev=a.unlocked;a.unlocked=next;T.msg="";render();
-  API.setUnlocked(a,next).catch(function(e){a.unlocked=prev;tfail(e,"Не вдалося змінити доступ.");});
+  var adding=a.unlocked.indexOf(n)<0,next=adding?a.unlocked.concat([n]):a.unlocked.filter(function(x){return x!==n;});next=sortKeys(next);
+  /* відкриваючи урок, показуємо учню і його модуль, якщо той був прихований (так само, як запис у журналі) */
+  var l=typeof n==="number"?LBY(n):null,m=l?l.mod:null,ph=(a.hide||[]).slice(),unhide=adding&&m!=null&&ph.indexOf(m)>=0;
+  var prev=a.unlocked;a.unlocked=next;if(unhide)a.hide=ph.filter(function(x){return x!==m;});T.msg="";render();
+  API.setUnlocked(a,next).then(function(){if(unhide)return API.setHidden(a,a.hide).then(function(){T.msgErr=false;T.msg=modName(modOf(m))+" тепер видно учню.";render();});})
+    .catch(function(e){a.unlocked=prev;a.hide=ph;tfail(e,"Не вдалося змінити доступ.");});
 }
 function matToggles(a,n){var m=MATERIALS[n];if(!m||(!m.cheat&&!m.hw&&!m.ex))return "";var op=a.mopen||[],h='<span class="mtogs">';
   [["cheat","c","Ťahák"],["hw","h","Domáca úloha"],["ex","p","Precvičovanie"]].forEach(function(x){if(!m[x[0]])return;var k=x[1]+n,off=op.indexOf(k)<0;h+='<button type="button" class="mtog'+(off?' off':'')+'" data-mtog="'+k+'" aria-pressed="'+(!off)+'" title="'+(off?'Учень не бачить — натисніть, щоб відкрити':'Учень бачить — натисніть, щоб закрити')+'">'+(off?ICON_LOCK:'✓')+' '+x[2]+'</button>';});
