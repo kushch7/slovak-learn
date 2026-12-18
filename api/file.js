@@ -13,8 +13,9 @@ const MODULE_STARTS = [1, 7, 13, 19, 25, 31, 37];
 /* Курс «Prijímačky»: уроки 101+ (у курсі — Lekcia 1, 2…), модулі 21–26 = блоки A–F.
    Перший урок кожного блоку → номер модуля (так само, як mod у LESSONS в index.html). */
 const PRIJ_STARTS = [[101, 21], [103, 22], [110, 23], [112, 24], [113, 25], [115, 26]];
-const moduleOf = (n) => n > 100 ? PRIJ_STARTS.filter((x) => x[0] <= n).pop()[1] : MODULE_STARTS.filter((x) => x <= n).length;
-const courseOf = (n) => (n > 100 ? "prij" : "main");
+/* Святкові спецуроки (201+, Vianoce…) — модуль 30, основний курс. */
+const moduleOf = (n) => n > 200 ? 30 : n > 100 ? PRIJ_STARTS.filter((x) => x[0] <= n).pop()[1] : MODULE_STARTS.filter((x) => x <= n).length;
+const courseOf = (n) => (n > 100 && n <= 200 ? "prij" : "main");
 const accCourses = (acc) => (Array.isArray(acc.courses) && acc.courses.length ? acc.courses : ["main"]);
 
 function page(res, code, msg) {

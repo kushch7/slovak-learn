@@ -2147,13 +2147,65 @@ var LESSONS=[
   {q:"„V triede sú …“",opts:["študenti","študentovia","študentmi","študentov"],a:"študenti",why:"1. pád mn. č."},
   {q:"„Vidím …“ — 4. pád mn. č. od „učiteľ“:",opts:["učiteľov","učitelia","učiteľmi","učiteľom"],a:"učiteľov",why:"životné: 4. = 2. pád"},
   {q:"Kde sú len slová vzoru stroj?",opts:["kľúč, nôž, počítač","stôl, dom, strom","kľúč, dom, nôž","hrdina, stroj, učiteľ"],a:"kľúč, nôž, počítač",why:"neživotné na mäkkú spoluhlásku"},
-  {q:"„Rozprávame sa o …“",opts:["jazyku","jazyke","jazyka","jazykom"],a:"jazyku",why:"6. pád po k → -u"}]}]}
+  {q:"„Rozprávame sa o …“",opts:["jazyku","jazyke","jazyka","jazykom"],a:"jazyku",why:"6. pád po k → -u"}]}]},
+ {n:201,mod:30,sp:"Vianoce",title:"Vianoce na Slovensku",sets:[
+  {id:"x-slova",type:"vocab",title:"Vianočné slová",ua:"Картки: знаю / ще ні",items:[
+   {sk:"vianočný stromček",g:"ten",ua:"ялинка",ex:"Deti zdobia vianočný stromček."},{sk:"darček",g:"ten",ua:"подарунок",ex:"Pod stromčekom sú darčeky."},
+   {sk:"sviečka",g:"tá",ua:"свічка",ex:"Na stole horí sviečka."},{sk:"zvonček",g:"ten",ua:"дзвоник",ex:"Po večeri zazvoní zvonček."},
+   {sk:"hviezda",g:"tá",ua:"зірка",ex:"Večera sa začína, keď vyjde prvá hviezda."},{sk:"snehuliak",g:"ten",ua:"сніговик",ex:"Pred domom stojí snehuliak."},
+   {sk:"sánky",g:"tie",ua:"санчата",ex:"Maťko dostane sánky."},{sk:"korčule",g:"tie",ua:"ковзани",ex:"Lucka dostane korčule."},
+   {sk:"pohľadnica",g:"tá",ua:"листівка",ex:"Pošlem babke pohľadnicu."},{sk:"koleda",g:"tá",ua:"колядка",ex:"Po večeri spievame koledy."},
+   {sk:"Štedrý deň",g:"ten",ua:"Святвечір, 24 грудня",ex:"Štedrý deň je dvadsiateho štvrtého decembra."},
+   {sk:"kapustnica",g:"tá",ua:"капусняк",ex:"Mama varí kapustnicu."},{sk:"kapor",g:"ten",ua:"короп",ex:"Otec vypráža kapra."},
+   {sk:"oblátky",g:"tie",ua:"святвечірні вафлі",ex:"Najprv jeme oblátky s medom."}]},
+  {id:"x-datumy",type:"match",title:"Kedy je to?",ua:"З’єднайте свято й дату",labels:["Sviatok","Dátum"],pairs:[
+   ["Mikuláš","6. decembra"],["Štedrý deň","24. decembra"],["Prvý sviatok vianočný","25. decembra"],["Druhý sviatok vianočný","26. decembra"],
+   ["Silvester","31. decembra"],["Nový rok","1. januára"],["Traja králi","6. januára"]]},
+  {id:"x-odd",type:"odd",title:"Čo sem nepatrí?",ua:"Знайдіть зайве слово",items:[
+   {opts:["stromček","darček","sviečka","plavky"],a:"plavky",why:"plavky — купальник, це для літа"},
+   {opts:["kapustnica","kapor","oblátky","pizza"],a:"pizza",why:"pizza не їдять на Štedrú večeru"},
+   {opts:["Mikuláš","Silvester","Štedrý deň","pondelok"],a:"pondelok",why:"pondelok — день тижня, решта — свята"},
+   {opts:["sneh","snehuliak","vločka","slnko"],a:"slnko",why:"slnko — сонце, решта — сніг"},
+   {opts:["mi","ti","mu","ja"],a:"ja",why:"ja — 1-й відмінок, решта — «кому?»"},
+   {opts:["sánky","korčule","lyže","šál"],a:"šál",why:"šál — одяг, решта — для зимового спорту"}]},
+  {id:"x-tradicie",type:"choice",title:"Pravda, alebo mýtus?",ua:"Словацькі різдвяні традиції",opts:["pravda","mýtus"],items:[
+   {q:"Na Slovensku nosí darčeky Ježiško.",a:"pravda",why:"Darčeky nosí Ježiško, sú pod stromčekom."},
+   {q:"Štedrá večera sa začína o polnoci.",a:"mýtus",why:"Začína sa, keď vyjde prvá hviezda."},
+   {q:"Kapustnica je polievka.",a:"pravda",why:"Kapustnica — суп із квашеної капусти."},
+   {q:"Šupina z kapra je na peniaze.",a:"pravda",why:"Šupinu dáme pod tanier alebo do peňaženky."},
+   {q:"Mikuláš chodí 24. decembra.",a:"mýtus",why:"Mikuláš je 6. decembra."},
+   {q:"Hviezdička v jablku znamená zdravie.",a:"pravda",why:"Rozkrojíme jablko: hviezdička = zdravie."},
+   {q:"Na stole je jeden tanier menej.",a:"mýtus",why:"Jeden tanier je navyše — pre hosťa."},
+   {q:"Na novoročnú pohľadnicu môžeme napísať „PF“.",a:"pravda",why:"PF = pour féliciter: PF 2027."}]},
+  {id:"x-komu",type:"type",title:"Komu? · mi, ti, mu…",ua:"Напишіть займенник у 3-му відмінку",items:[
+   {q:"Brat má rád zimu. Kúpim ___ sánky.",hint:"on",a:["mu"],why:"on → mu"},
+   {q:"Sestra rada číta. Dám ___ knihu.",hint:"ona",a:["jej"],why:"ona → jej"},
+   {q:"Babka a dedko sú doma. Pošlem ___ pohľadnicu.",hint:"oni",a:["im"],why:"oni → im"},
+   {q:"Pani učiteľka, prajem ___ veselé Vianoce!",hint:"vy",a:["vám"],why:"vy → vám"},
+   {q:"Mami, čo ___ kúpiš?",hint:"ja",a:["mi"],why:"ja → mi (krátky tvar)"},
+   {q:"Ježiško ___ prinesie darčeky.",hint:"my",a:["nám"],why:"my → nám"},
+   {q:"Ďakujem! Aj ___ prajem šťastný nový rok!",hint:"ty, s dôrazom",a:["tebe"],why:"«aj» + наголос → dlhý tvar tebe"},
+   {q:"Kamarát je chorý. Napíšem ___ správu.",hint:"on",a:["mu"],why:"on → mu"}]},
+  {id:"x-jem",type:"choice",title:"Na Štedrú večeru jem…",ua:"Виберіть форму 4-го відмінка",items:[
+   {q:"Na Štedrú večeru jem ___.",opts:["kapustnica","kapustnicu","kapustnice"],a:"kapustnicu",why:"tá -a → -u: kapustnicu"},
+   {q:"Otec vypráža ___.",opts:["kapor","kapra","kaprom"],a:"kapra",why:"kapor → kapra: živé (4. pád = 2. pád), o випадає"},
+   {q:"Dedko rozkrojí ___.",opts:["jablko","jablka","jablku"],a:"jablko",why:"to -o → -o: jablko"},
+   {q:"Mama varí ___.",opts:["polievka","polievku","polievke"],a:"polievku",why:"tá -a → -u: polievku"},
+   {q:"Babka pečie ___.",opts:["koláč","koláča","koláčom"],a:"koláč",why:"неістота: 4. pád = 1. pád"},
+   {q:"Lucka dostane ___.",opts:["korčule","korčúľ","korčuliach"],a:"korčule",why:"tie korčule → (dostane) korčule"}]},
+  {id:"x-zelania",type:"order",title:"Vianočné želania",ua:"Складіть речення зі слів",items:[
+   {ua:"Бажаю тобі веселого Різдва.",a:"Prajem ti veselé Vianoce."},
+   {ua:"Бажаю вам щасливого Нового року.",a:"Prajem vám šťastný nový rok."},
+   {ua:"Бажаю тобі багато здоров’я.",a:"Prajem ti veľa zdravia."},
+   {ua:"Дякую, і тобі!",a:"Ďakujem, aj tebe!"},
+   {ua:"Що ти купиш мамі?",a:"Čo kúpiš mame?"},
+   {ua:"Мамі куплю шарф.",a:"Mame kúpim šál."}]}]}
 ];
 var TYPE_LABEL={chyby:"Chyby",choice:"Výber",type:"Písanie",match:"Spájanie",order:"Poradie slov",listen:"Počúvanie",cards:"Kartičky",odd:"Čo nepatrí?",error:"Nájdi chybu",mixed:"Mix",test:"Test"};
-var MODULES=[{n:1,level:"A1",title:"Prvé kroky",ua:"Перші кроки"},{n:2,level:"A1",title:"V meste",ua:"У місті"},{n:3,level:"A1",title:"Domov",ua:"Дім"},{n:4,level:"A1",title:"Úrady a služby",ua:"Установи й послуги"},{n:5,level:"A1",title:"Práca a voľný čas",ua:"Робота й дозвілля"},{n:6,level:"A2",title:"Môj príbeh",ua:"Моя історія"},{n:7,level:"A2",title:"Ľudia okolo mňa",ua:"Люди навколо мене"},{n:21,level:"PRIJ",course:"prij",label:"Blok A",title:"Jazyková teória",ua:"Мовна теорія"},{n:22,level:"PRIJ",course:"prij",label:"Blok B",title:"Ohybné slovné druhy",ua:"Змінні частини мови"},{n:23,level:"PRIJ",course:"prij",label:"Blok C",title:"Pravopis",ua:"Правопис"},{n:24,level:"PRIJ",course:"prij",label:"Blok D",title:"Veta a súvetie",ua:"Речення"},{n:25,level:"PRIJ",course:"prij",label:"Blok E",title:"Čítanie a písanie",ua:"Читання й письмо"},{n:26,level:"PRIJ",course:"prij",label:"Blok F",title:"Skúška nanečisto",ua:"Пробні тести"}];
+var MODULES=[{n:1,level:"A1",title:"Prvé kroky",ua:"Перші кроки"},{n:2,level:"A1",title:"V meste",ua:"У місті"},{n:3,level:"A1",title:"Domov",ua:"Дім"},{n:4,level:"A1",title:"Úrady a služby",ua:"Установи й послуги"},{n:5,level:"A1",title:"Práca a voľný čas",ua:"Робота й дозвілля"},{n:6,level:"A2",title:"Môj príbeh",ua:"Моя історія"},{n:7,level:"A2",title:"Ľudia okolo mňa",ua:"Люди навколо мене"},{n:21,level:"PRIJ",course:"prij",label:"Blok A",title:"Jazyková teória",ua:"Мовна теорія"},{n:22,level:"PRIJ",course:"prij",label:"Blok B",title:"Ohybné slovné druhy",ua:"Змінні частини мови"},{n:23,level:"PRIJ",course:"prij",label:"Blok C",title:"Pravopis",ua:"Правопис"},{n:24,level:"PRIJ",course:"prij",label:"Blok D",title:"Veta a súvetie",ua:"Речення"},{n:25,level:"PRIJ",course:"prij",label:"Blok E",title:"Čítanie a písanie",ua:"Читання й письмо"},{n:26,level:"PRIJ",course:"prij",label:"Blok F",title:"Skúška nanečisto",ua:"Пробні тести"},{n:30,level:"SV",spec:true,label:"Špeciál",title:"Sviatočné lekcie",ua:"Святкові спецуроки"}];
 /* Курси: main — основний курс A1–B2 (уроки 1–100), prij — «Prijímačky» (внутрішні номери 101+, учень бачить Lekcia 1, 2…) */
 var COURSES=[{id:"main",title:"Slovenčina A1–B2",ua:"Основний курс"},{id:"prij",title:"Prijímačky",ua:"Словацька для вступу"}];
-var LV_NAME={PRIJ:"Prijímačky"};function lvName(lv){return LV_NAME[lv]||lv;}
+var LV_NAME={PRIJ:"Prijímačky",SV:"Sviatky"};function lvName(lv){return LV_NAME[lv]||lv;}
 function courseOfMod(m){return modOf(m).course||"main";}
 function courseOfLesson(n){var l=LBY(n);return l?courseOfMod(l.mod):"main";}
 function accCourses(a){return (a&&Array.isArray(a.courses)&&a.courses.length)?a.courses:["main"];}
@@ -2162,11 +2214,13 @@ function modName(x){return x.label||("Modul "+x.n);}
 function modHead(x){return (x.level?lvName(x.level)+" · ":"")+modName(x);}
 function modOf(m){return MODULES.find(function(x){return x.n===m;})||{n:m,level:"",title:"Modul "+m,ua:""};}
 function modLabel(m){var x=modOf(m);return modHead(x)+" · "+x.title;}
-var LMAP={};LESSONS.forEach(function(l){LMAP[l.n]=l;if(l.n>100)l.dn=l.n-100;});
+var LMAP={};LESSONS.forEach(function(l){LMAP[l.n]=l;if(l.sp)l.dn="★";else if(l.n>100)l.dn=l.n-100;});
 function LBY(n){return LMAP[n];}
 /* номер уроку для показу: у курсі Prijímačky уроки нумеруються з 1 */
 function dn(n){var l=LMAP[n];return l&&l.dn?l.dn:n;}
-function lLbl(n){var l=LMAP[n];return l&&l.dn?"Prijímačky "+l.dn:String(n);}
+function lLbl(n){var l=LMAP[n];return l&&l.sp?"«"+l.sp+"»":l&&l.dn?"Prijímačky "+l.dn:String(n);}
+/* заголовок уроку: «Lekcia 5», «Prijímačky · Lekcia 3», «Špeciál · Vianoce» */
+function lHead(n){var l=LMAP[n];if(l&&l.sp)return "Špeciál · "+l.sp;return (n>100?"Prijímačky · ":"")+"Lekcia "+dn(n);}
 function modLessons(m){return LESSONS.filter(function(l){return l.mod===m;});}
 function modSummaryRow(m){var x=modOf(m),ls=modLessons(m),op=ls.filter(function(l){return isOpen(l.n);}),tot=0,dn=0;
   op.forEach(function(l){tot+=l.sets.length;dn+=lessonDone(l);});
@@ -2178,7 +2232,7 @@ function modRowStudent(m,canHide){var x=modOf(m),nm=activeMist(m).length,canMix=
   if(nm)b+='<button class="modbtn warnb" type="button" data-start="chyby-'+m+'">! Moje chyby · '+nm+'</button>';
   if(canHide)b+='<button class="modbtn" type="button" data-mexp="'+m+'" aria-expanded="true">Skryť ▴</button>';
   return '<div class="modh"><b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+(x.ua?' · '+esc(x.ua):'')+'</span>'+(b?'<span class="modacts">'+b+'</span>':'')+'</div>';}
-function hidM(m){if(S.session&&S.session.role==="guest")return m!==LBY(DEMO_LESSONS[0]).mod;if(S.session&&S.session.role==="student"&&(S.courses||["main"]).indexOf(courseOfMod(m))<0)return true;return !!(S.session&&S.session.role==="student"&&S.hide&&S.hide.indexOf(m)>=0);}
+function hidM(m){if(S.session&&S.session.role==="guest")return m!==LBY(DEMO_LESSONS[0]).mod;if(S.session&&S.session.role==="student"&&modOf(m).spec&&!modLessons(m).some(function(l){return (S.unlocked||[]).indexOf(l.n)>=0;}))return true;if(S.session&&S.session.role==="student"&&(S.courses||["main"]).indexOf(courseOfMod(m))<0)return true;return !!(S.session&&S.session.role==="student"&&S.hide&&S.hide.indexOf(m)>=0);}
 function modOfKey(k){if(typeof k==="number")return (LBY(k)||{}).mod;var m=/^t(\d+)$/.exec(k);return m?+m[1]:null;}
 function modRowT(a,m){var x=modOf(m),off=(a.hide||[]).indexOf(m)>=0;return '<div class="modh'+(off?' off':'')+'"><b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+(x.ua?' · '+esc(x.ua):'')+'</span>'+(off?'<span class="pill warn">ПРИХОВАНО ВІД УЧНЯ</span>':'')+'<button class="mhide" type="button" data-hidemod="'+m+'" aria-pressed="'+off+'">'+(off?'Показати учню':'Сховати від учня')+'</button></div>';}
 function modRow(m){var x=modOf(m);return '<div class="modh"><b>'+esc(modHead(x))+'</b><span>'+esc(x.title)+(x.ua?' · '+esc(x.ua):'')+'</span></div>';}
@@ -2189,7 +2243,7 @@ var SETS={},ITEMS={};function regSet(s){SETS[s.id]=s;if(s.items&&s.type!=="cards
 LESSONS.forEach(function(l){l.sets.forEach(function(s){s.lesson=l.n;regSet(s);});});TESTS.forEach(regSet);
 function testsOf(m){return TESTS.filter(function(t){return t.mod===m;});}
 function urokiW(n){var a=n%10,b=n%100;return a===1&&b!==11?"урок":a>=2&&a<=4&&(b<12||b>14)?"уроки":"уроків";}
-var LEVEL_UA={A1:"Початковий рівень",A2:"Базовий рівень",PRIJ:"Словацька для вступу"};
+var LEVEL_UA={A1:"Початковий рівень",A2:"Базовий рівень",PRIJ:"Словацька для вступу",SV:"Святкові спецуроки"};
 function lvOfMod(m){return modOf(m).level||"A1";}
 function lvOfLesson(n){var l=LBY(n);return l?lvOfMod(l.mod):"A1";}
 function levelsOf(mods){var o=[];MODULES.forEach(function(md){if(mods.indexOf(md.n)>=0&&o.indexOf(md.level)<0)o.push(md.level);});return o;}
@@ -2199,7 +2253,7 @@ function lvTabs(ctx,cur,levels,info){if(levels.length<2)return "";var h='<div cl
 function stuMods(){var o=[];LESSONS.forEach(function(l){if(!hidM(l.mod)&&o.indexOf(l.mod)<0)o.push(l.mod);});return o;}
 function stuLevel(){var lv=levelsOf(stuMods());if(!lv.length)return "A1";
   if(S.view==="lesson"&&LBY(S.lesson))S.lvl=lvOfLesson(S.lesson);
-  if(!S.lvl||lv.indexOf(S.lvl)<0){var last=null;LESSONS.forEach(function(l){if(!hidM(l.mod)&&isOpen(l.n))last=lvOfMod(l.mod);});S.lvl=last&&lv.indexOf(last)>=0?last:lv[lv.length-1];}
+  if(!S.lvl||lv.indexOf(S.lvl)<0){var last=null;LESSONS.forEach(function(l){if(!hidM(l.mod)&&isOpen(l.n)&&!modOf(l.mod).spec)last=lvOfMod(l.mod);});S.lvl=last&&lv.indexOf(last)>=0?last:lv[lv.length-1];}
   return S.lvl;}
 function stuLvInfo(lv){var ls=LESSONS.filter(function(l){return lvOfMod(l.mod)===lv&&!hidM(l.mod);}),op=ls.filter(function(l){return isOpen(l.n);}).length;return "відкрито "+op+" з "+ls.length;}
 function lastOfMod(l){var nx=LESSONS[LESSONS.indexOf(l)+1];return !nx||nx.mod!==l.mod;}
@@ -2243,7 +2297,7 @@ function streakOf(days){var set=new Set(days||[]),n=0,d=new Date();if(!set.has(d
 function daysSince(ts){if(!ts)return null;return Math.floor((Date.now()-ts)/86400000);}
 function fmtDate(ts){if(!ts)return "—";return new Date(ts).toLocaleDateString("sk-SK",{day:"numeric",month:"numeric",year:"numeric"});}
 function ago(ts){var d=daysSince(ts);if(d===null)return "ще не займався";if(d===0)return "сьогодні";if(d===1)return "вчора";return d+" дн. тому";}
-function unlockedTxt(un){var m=nums(un).filter(function(n){return n<=100;}),p=nums(un).filter(function(n){return n>100;}).map(dn),o=[];if(m.length)o.push(rangeTxt(m));if(p.length)o.push("Prijímačky "+rangeTxt(p));return o.length?o.join(" · "):"—";}
+function unlockedTxt(un){var sp=function(n){var l=LBY(n);return !!(l&&l.sp);},m=nums(un).filter(function(n){return n<=100;}),p=nums(un).filter(function(n){return n>100&&!sp(n);}).map(dn),x=nums(un).filter(sp).map(function(n){return LBY(n).sp;}),o=[];if(m.length)o.push(rangeTxt(m));if(p.length)o.push("Prijímačky "+rangeTxt(p));if(x.length)o.push(x.join(", "));return o.length?o.join(" · "):"—";}
 function rangeTxt(arr){arr=(arr||[]).slice().sort(function(a,b){return a-b;});if(!arr.length)return "—";var out=[],s=arr[0],p=arr[0];for(var i=1;i<=arr.length;i++){if(arr[i]===p+1){p=arr[i];continue;}out.push(s===p?String(s):s+"–"+p);s=p=arr[i];}return out.join(", ");}
 function copy(text,btn){var done=function(){if(btn){var o=btn.textContent;btn.textContent="Skopírované ✓";setTimeout(function(){btn.textContent=o;},1600);}};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,selectCreds);}else selectCreds();}
@@ -2481,7 +2535,7 @@ function nextSet(){var open=openSets().filter(function(id){return SETS[id].type!
   var weak=open.filter(function(id){return res[id]&&res[id].best<80;}).sort(function(x,y){return res[x].best-res[y].best;});
   if(fresh.length)return {id:fresh[0],why:"Нова вправа"};if(weak.length)return {id:weak[0],why:"Варто повторити: "+res[weak[0]].best+" %"};return null;}
 function lessonCard(l){var rv=l.review?'<span class="pill revp">OPAKOVANIE</span>':'';
-  if(!isOpen(l.n))return '<div class="card locked'+(l.review?' review':'')+'" aria-label="'+(l.n>100?'Prijímačky · ':'')+'Lekcia '+dn(l.n)+' — zamknutá"><div class="row"><span class="num">'+dn(l.n)+'</span>'+rv+'<span class="pill type">'+ICON_LOCK+' ZAMKNUTÉ</span></div><h3>'+esc(l.title)+'</h3>'+(isGuest()?'<span class="muted">У повному курсі</span>':'')+'</div>';
+  if(!isOpen(l.n))return '<div class="card locked'+(l.review?' review':'')+'" aria-label="'+lHead(l.n)+' — zamknutá"><div class="row"><span class="num">'+dn(l.n)+'</span>'+rv+'<span class="pill type">'+ICON_LOCK+' ZAMKNUTÉ</span></div><h3>'+esc(l.title)+'</h3>'+(isGuest()?'<span class="muted">У повному курсі</span>':'')+'</div>';
   var d=lessonDone(l),pct=Math.round(d/l.sets.length*100);
   return '<button class="card'+(l.review?' review':'')+'" type="button" data-lesson="'+l.n+'"><div class="row"><span class="num">'+dn(l.n)+'</span>'+rv+'<span class="muted">'+d+' / '+l.sets.length+' hotovo</span></div><h3>'+esc(l.title)+'</h3><div class="prog" aria-label="Pokrok '+pct+' %"><i style="width:'+pct+'%"></i></div></button>';}
 var TDEF={tries:1,min:0};
@@ -2565,11 +2619,11 @@ function dictList(){var all=dictOpen();if(!all.length)return '<div class="card e
   if(!list.length)return '<p class="dcount">Нічого не знайдено. Спробуйте інше слово — словацькою або українською, можна без діакритики.</p>';
   var h='<p class="dcount" aria-live="polite">Знайдено: '+list.length+'</p>';
   if(raw){list=list.slice().sort(function(a,b){return a.sk.localeCompare(b.sk,"sk");});return h+'<div class="dlist">'+list.map(dictRow).join("")+'</div>';}
-  var cur=null,body="";list.forEach(function(w){if(w.l!==cur){if(cur!==null)body+='</div>';cur=w.l;body+='<h3 class="dlh">'+(w.l>100?'Prijímačky · ':'')+'Lekcia '+dn(w.l)+' · '+esc(LBY(w.l).title)+'</h3><div class="dlist">';}body+=dictRow(w);});
+  var cur=null,body="";list.forEach(function(w){if(w.l!==cur){if(cur!==null)body+='</div>';cur=w.l;body+='<h3 class="dlh">'+lHead(w.l)+' · '+esc(LBY(w.l).title)+'</h3><div class="dlist">';}body+=dictRow(w);});
   return h+body+'</div>';}
 function viewDict(){var ls=[];dictOpen().forEach(function(w){if(ls.indexOf(w.l)<0)ls.push(w.l);});if(S.dl&&ls.indexOf(S.dl)<0)S.dl=0;
   var h='<section class="sec"><div class="sec-h"><div><h2 class="h2">Slovník</h2><span class="muted">Слова й фрази з відкритих уроків · натисніть на динамік, щоб послухати</span></div></div>';
-  if(ls.length)h+='<div class="dtools"><div class="field"><label for="dq">Пошук</label><input id="dq" type="search" autocomplete="off" spellcheck="false" placeholder="káva, кава, kava…" value="'+esc(S.dq)+'"></div><div class="field dsel"><label for="dl">Урок</label><select id="dl"><option value="0">Усі уроки</option>'+ls.map(function(n){return '<option value="'+n+'"'+(S.dl===n?' selected':'')+'>'+(n>100?'Prijímačky · ':'')+'Lekcia '+dn(n)+' · '+esc(LBY(n).title)+'</option>';}).join("")+'</select></div></div>';
+  if(ls.length)h+='<div class="dtools"><div class="field"><label for="dq">Пошук</label><input id="dq" type="search" autocomplete="off" spellcheck="false" placeholder="káva, кава, kava…" value="'+esc(S.dq)+'"></div><div class="field dsel"><label for="dl">Урок</label><select id="dl"><option value="0">Усі уроки</option>'+ls.map(function(n){return '<option value="'+n+'"'+(S.dl===n?' selected':'')+'>'+lHead(n)+' · '+esc(LBY(n).title)+'</option>';}).join("")+'</select></div></div>';
   return h+'<div id="dres">'+dictList()+'</div></section>';}
 function viewHome(){
   var guest=S.session.role==="guest",open=openSets().filter(function(id){return SETS[id].type!=="test";});
@@ -2577,7 +2631,7 @@ function viewHome(){
   var first=(S.session.name||"").split(" ")[0],nx=nextSet(),streak=streakOf(S.data.days);
   var h=(S.notice?'<div class="confirm" role="status" style="margin-bottom:16px"><span style="flex:1 1 260px">'+esc(S.notice)+'</span></div>':'')+'<section class="hero"><div class="hero-txt"><h1>'+(first?"Ahoj, "+esc(first)+"!":"Ahoj!")+'</h1>';
   if(nx){var s=SETS[nx.id];
-    h+='<button class="go" type="button" data-start="'+nx.id+'"><span class="go-t"><span class="go-k">'+(s.type==="test"?(s.eyebrow||"Modul "+s.mod+" · Test"):(s.lesson>100?"Prijímačky · ":"")+"Lekcia "+dn(s.lesson)+" · "+TYPE_LABEL[s.type])+' · '+esc(nx.why)+'</span><b>'+esc(s.title)+'</b></span><span class="go-b">Pokračovať →</span></button>';}
+    h+='<button class="go" type="button" data-start="'+nx.id+'"><span class="go-t"><span class="go-k">'+(s.type==="test"?(s.eyebrow||"Modul "+s.mod+" · Test"):lHead(s.lesson)+" · "+TYPE_LABEL[s.type])+' · '+esc(nx.why)+'</span><b>'+esc(s.title)+'</b></span><span class="go-b">Pokračovať →</span></button>';}
   else if(guest)h+='<div class="go done"><span class="go-t"><span class="go-k">Демо-урок пройдено!</span><b>Výborne! Решта уроків — у повному курсі.</b></span><a class="go-b" href="/tarify">Тарифи →</a></div>';
   else if(!nums(S.unlocked).length)h+='<div class="go done"><span class="go-t"><span class="go-k">Vitajte v Slovak Learn!</span><b>Перший урок відкриє лектор після заняття.</b></span></div>';
   else h+='<div class="go done"><span class="go-t"><span class="go-k">Усі відкриті вправи пройдено на 80 %+</span><b>Výborne! Чекайте наступний урок.</b></span>'+(nums(S.unlocked).length>=2?'<button class="go-b" type="button" data-start="mix">Opakovanie →</button>':'')+'</div>';
@@ -2603,7 +2657,7 @@ function viewLesson(){
   var l=LBY(S.lesson);if(!l||hidM(l.mod))return viewHome();
   var h='<button class="back" type="button" data-home>← Všetky lekcie</button>';
   if(!isOpen(l.n))return h+'<div class="card empty">Цей урок ще закритий. Його відкриє лектор після заняття.</div>';
-  h+='<div class="sec-h"><div><span class="eyebrow">'+(l.n>100?'Prijímačky · ':'')+'Lekcia '+dn(l.n)+'</span><h2 class="h2">'+esc(l.title)+'</h2></div><span class="muted">'+lessonDone(l)+' / '+l.sets.length+' hotovo</span></div>';
+  h+='<div class="sec-h"><div><span class="eyebrow">'+lHead(l.n)+'</span><h2 class="h2">'+esc(l.title)+'</h2></div><span class="muted">'+lessonDone(l)+' / '+l.sets.length+' hotovo</span></div>';
   h+=studentMat(l.n);var lt=TESTS.filter(function(t){return t.lesson===l.n;});if(lt.length)h+='<div class="grid">'+lt.map(testCard).join('')+'</div>';h+='<section class="sec"><h3 class="h3">Online cvičenia · онлайн-вправи</h3><div class="list">';
   l.sets.forEach(function(s){var r=S.data.results[s.id];var n=s.items?s.items.length:s.pairs.length;
     h+='<div class="li"><div class="t"><b>'+esc(s.title)+'</b><span class="muted">'+esc(s.ua)+' · '+n+' '+(s.type==="match"?"пар":"завдань")+(r?' · спроб: '+r.tries:'')+'</span></div><span class="pill type">'+TYPE_LABEL[s.type]+'</span>'+setStatus(s.id)+'<button class="btn sm" type="button" data-start="'+s.id+'">'+(r?"Znova":"Začať")+'</button></div>';});
@@ -2836,7 +2890,7 @@ var CL="https://claude.ai/artifact/";
 /* Матеріали: PDF видає захищений сервер (/api/file) — учень отримує лише шпаргалку й ДЗ відкритих уроків, лектор — усе */
 var MATERIALS={};[1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,20,21,22,23,25,26,27,28,30,31,32,33,34,35,37,38,39,40,41].forEach(function(n){MATERIALS[n]={deck:"l"+n+"-prezentacia",cheat:"l"+n+"-tahak",hw:"l"+n+"-domaca-uloha"};});MATERIALS[6]={deck:"l6-prezentacia"};MATERIALS[12]={deck:"l12-prezentacia"};MATERIALS[18]={deck:"l18-prezentacia"};MATERIALS[24]={deck:"l24-prezentacia"};MATERIALS[29]={deck:"l29-prezentacia"};MATERIALS[36]={deck:"l36-prezentacia"};MATERIALS[42]={deck:"l42-prezentacia"};for(var _n=1;_n<=42;_n++)MATERIALS[_n].ex="l"+_n+"-precvicovanie";
 /* Prijímačky: файли l101-*, l102-* … (внутрішній номер уроку) */
-[101,102,103].forEach(function(n){MATERIALS[n]={deck:"l"+n+"-prezentacia",cheat:"l"+n+"-tahak",hw:"l"+n+"-domaca-uloha",ex:"l"+n+"-precvicovanie"};});
+[101,102,103,201].forEach(function(n){MATERIALS[n]={deck:"l"+n+"-prezentacia",cheat:"l"+n+"-tahak",hw:"l"+n+"-domaca-uloha",ex:"l"+n+"-precvicovanie"};});
 var TEST_MAT={t1:{test:"test1",key:"test1-kluc",label:"Test 1"},t2:{test:"test2",key:"test2-kluc",label:"Test 2"},t3:{test:"test3",key:"test3-kluc",label:"Test 3"},t4:{test:"test4",key:"test4-kluc",label:"Test 4"},t5:{test:"test5",key:"test5-kluc",label:"Test 5"},t6:{test:"test6",key:"test6-kluc",label:"Test 6"},t7:{test:"test7",key:"test7-kluc",label:"Test 7"},ta1:{test:"test-a1",key:"test-a1-kluc",label:"Záverečný test A1"}};
 var DECK_GD={"1":"1Nvjqbqbw3gKn0ED9GN69juoSQKbULq2c","2":"1-YjPOJgrfF-Q6HCNfA23gd-JbwEETk8Y","3":"1_WKOXAuoonRLEW6OARO9oAJYAfp2-pFt","4":"13S4EaYPRAi-HkdDorNxSBSj18AtWUFfR","5":"1afNXHRjIxSis70CfuLn5Q7OftbqEe2A8","6":"1ldBz_a0ef463oWeuIWoM_4Cnm-7UA1m5","7":"110ap7U3sqOBl5O7LFk106MmYALVrQwu_","8":"12dlWkQ9odkdAWCbqQXpg6pKtU1Wage8q","9":"17sXzHcZTnl5jhME0qJbsek6UEuZ8WWom","10":"1qHUrjITUP3nWFj6tb0cFQycZqxcqAZ8u","11":"1YdWAeEs1lzAtDEo4w_wzd-i-hDkoL5US","12":"1Gl8nrjqc0gumd2C55ohG7vUztZ8hGsBf","13":"1snTMob2vbJby9sXk1dvhv1Cs3h5el-eG","14":"1vzms-7w3a-mV7_y9-EmP3tDbJpQhZH1i","15":"1XfRSw6jBfrCg-0hYNAlb8DXis_WiQf0w","16":"1-v2h7nq_RBBtRHBNy4NVR6AOkSJRSnID","17":"15Cor9zbXZIgo_P648_FLdXbR91jR_bys","18":"1FnAsZ3zukpMxZiHNBRmEymbFx5y6EFZ1","19":"1N6sKFPuyOwgoby_2JxUMbqC7UoPJBJs2","20":"1xKUlgrSGvf78ze3lNtFZqY6am_xdqg4U","21":"1zmx-GiLoduOvZeMo8V0_UBitDG6PaRuP","22":"14498XPCln75qUv9avD2ZT6-kkk2qctSb","23":"12UI34K8W9QG3qaZ43aaXtZ1tCxTunVRC","24":"1h-2gh3X4r20OGtDGuqfw8l9OB358OdnK","25":"1BLBlogbW_NAY-Bh8QJvGApCSXHLlDmBY","26":"1q_4MVQph9w2UEJGP2bRqupjLQbQKSFXO","27":"1UVgkbK8XjuaEYH1Tmi-XhS7U_fqsVT6F","28":"13e-W-vGIk7atFpDsHOevJXgdQFzuRj6i","29":"1Z8mYZbUvU-E47OFauZNp92LeGMvtczeK","30":"15qX0qqHEly_xC8Qa0UUFL-7rnhfTyfEa"};var DECK_ART={"31":"8fq9n7PsqC91sAnmRbafJL","32":"DjbgFtGvRB3s6CgbrnBREE","33":"CFGy7L1EXcNArZw9PPUa3b","34":"PkrXg6gpPa17hvwKT5ajG3","35":"9GFa5zu9gdyCsJNZzAVreB","36":"FuDruoqe4HTKHa8M2miz4S","37":"RnkVS9JPw1arvzHEbJh95u","38":"C8jYsgqoTaHB9NZc9oLMLF","39":"Ff3YHwsAAnDHG2TpbELyFs","40":"T1CEi2XxkyCLCaHN3X1Ur4","41":"U8yUS3UzPXxDxjYt6VdVru","42":"MXESK8tKu93mrRhHCphYxm"};
 function deckHref(n){var id=DECK_GD[n];if(id)return "https://docs.google.com/presentation/d/"+id+"/edit?rtpof=true&sd=true";var ar=DECK_ART[n];return ar?"https://claude.ai/artifact/"+ar:"";}

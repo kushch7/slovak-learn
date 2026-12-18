@@ -3,7 +3,8 @@ import crypto from "node:crypto";
 
 const SECRET = process.env.SESSION_SECRET || "";
 const KEY = crypto.createHash("sha256").update(process.env.DATA_KEY || "").digest();
-const LESSONS = Array.from({ length: 60 }, (_, i) => i + 1).concat(Array.from({ length: 30 }, (_, i) => i + 101));
+/* 1–60 основний курс · 101–130 Prijímačky · 201–220 святкові спецуроки (модуль 30) */
+const LESSONS = Array.from({ length: 60 }, (_, i) => i + 1).concat(Array.from({ length: 30 }, (_, i) => i + 101), Array.from({ length: 20 }, (_, i) => i + 201));
 /* Курси: main — основний (уроки 1–100), prij — «Prijímačky» (уроки 101+) */
 const COURSES = ["main", "prij"];
 const cleanCourses = (arr) => { const c = [...new Set((Array.isArray(arr) ? arr : []).map(String).filter((x) => COURSES.includes(x)))]; return c.length ? COURSES.filter((x) => c.includes(x)) : ["main"]; };
